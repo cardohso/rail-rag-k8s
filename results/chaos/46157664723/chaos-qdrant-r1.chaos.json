@@ -1,0 +1,8 @@
+{
+  "scenario": "qdrant",
+  "fault_at": "2026-11-28T15:54:15Z",
+  "target_pod": "rail-rag-qdrant-0",
+  "node": "rail-k8s-worker2",
+  "recovered_s": 3,
+  "fault_to_ready_s": 6
+}

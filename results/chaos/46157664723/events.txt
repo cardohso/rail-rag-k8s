@@ -1,0 +1,443 @@
+NAMESPACE            LAST SEEN   TYPE      REASON                    OBJECT                                                           MESSAGE
+default              41m         Normal    Starting                  node/rail-k8s-worker2                                            
+default              41m         Normal    Starting                  node/rail-k8s-worker                                             
+default              41m         Normal    Starting                  node/rail-k8s-control-plane                                      
+default              41m         Normal    Starting                  node/rail-k8s-control-plane                                      Starting kubelet.
+default              41m         Normal    NodeAllocatableEnforced   node/rail-k8s-control-plane                                      Updated Node Allocatable limit across pods
+default              41m         Normal    NodeHasSufficientMemory   node/rail-k8s-control-plane                                      Node rail-k8s-control-plane status is now: NodeHasSufficientMemory
+default              41m         Normal    NodeHasNoDiskPressure     node/rail-k8s-control-plane                                      Node rail-k8s-control-plane status is now: NodeHasNoDiskPressure
+default              41m         Normal    NodeHasSufficientPID      node/rail-k8s-control-plane                                      Node rail-k8s-control-plane status is now: NodeHasSufficientPID
+kube-system          41m         Normal    LeaderElection            lease/kube-controller-manager                                    rail-k8s-control-plane_4e26bede-cc7d-429b-8607-c77ca3a175be became leader
+kube-system          41m         Normal    LeaderElection            lease/kube-scheduler                                             rail-k8s-control-plane_1645d1f0-b24a-47f4-8bb4-10a5cdbc9e24 became leader
+kube-system          41m         Warning   Unhealthy                 pod/kube-scheduler-rail-k8s-control-plane                        Readiness probe failed: HTTP probe failed with statuscode: 500
+kube-system          41m         Warning   NodeNotReady              pod/etcd-rail-k8s-control-plane                                  Node is not ready
+default              41m         Normal    RegisteredNode            node/rail-k8s-control-plane                                      Node rail-k8s-control-plane event: Registered Node rail-k8s-control-plane in Controller
+kube-system          41m         Warning   NodeNotReady              pod/kube-scheduler-rail-k8s-control-plane                        Node is not ready
+kube-system          41m         Warning   NodeNotReady              pod/kube-controller-manager-rail-k8s-control-plane               Node is not ready
+kube-system          41m         Normal    Scheduled                 pod/kube-proxy-r77j4                                             Successfully assigned kube-system/kube-proxy-r77j4 to rail-k8s-control-plane
+kube-system          41m         Normal    ScalingReplicaSet         deployment/coredns                                               Scaled up replica set coredns-589f44dc88 from 0 to 2
+kube-system          41m         Normal    SuccessfulCreate          replicaset/coredns-589f44dc88                                    Created pod: coredns-589f44dc88-gmqdr
+kube-system          41m         Normal    Scheduled                 pod/kindnet-2jk7w                                                Successfully assigned kube-system/kindnet-2jk7w to rail-k8s-control-plane
+local-path-storage   41m         Normal    SuccessfulCreate          replicaset/local-path-provisioner-56c4685b7c                     Created pod: local-path-provisioner-56c4685b7c-7td68
+local-path-storage   41m         Normal    ScalingReplicaSet         deployment/local-path-provisioner                                Scaled up replica set local-path-provisioner-56c4685b7c from 0 to 1
+kube-system          41m         Warning   FailedScheduling          pod/coredns-589f44dc88-7hjlq                                     0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system          41m         Warning   FailedScheduling          pod/coredns-589f44dc88-gmqdr                                     0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system          41m         Normal    SuccessfulCreate          replicaset/coredns-589f44dc88                                    Created pod: coredns-589f44dc88-7hjlq
+kube-system          41m         Normal    SuccessfulCreate          daemonset/kube-proxy                                             Created pod: kube-proxy-r77j4
+kube-system          41m         Normal    SuccessfulCreate          daemonset/kindnet                                                Created pod: kindnet-2jk7w
+local-path-storage   41m         Warning   FailedScheduling          pod/local-path-provisioner-56c4685b7c-7td68                      0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system          41m         Normal    Started                   pod/kindnet-2jk7w                                                Container started
+kube-system          41m         Normal    Pulled                    pod/kindnet-2jk7w                                                Container image "docker.io/kindest/kindnetd:v20260820-69b56db7" already present on machine and can be accessed by the pod
+kube-system          41m         Normal    Started                   pod/kube-proxy-r77j4                                             Container started
+kube-system          41m         Normal    Scheduled                 pod/kindnet-rjgpp                                                Successfully assigned kube-system/kindnet-rjgpp to rail-k8s-worker
+default              41m         Normal    NodeHasSufficientMemory   node/rail-k8s-worker                                             Node rail-k8s-worker status is now: NodeHasSufficientMemory
+kube-system          41m         Normal    SuccessfulCreate          daemonset/kindnet                                                Created pod: kindnet-rjgpp
+kube-system          41m         Normal    Scheduled                 pod/kube-proxy-lkhp7                                             Successfully assigned kube-system/kube-proxy-lkhp7 to rail-k8s-worker
+default              41m         Normal    NodeHasNoDiskPressure     node/rail-k8s-worker                                             Node rail-k8s-worker status is now: NodeHasNoDiskPressure
+default              41m         Normal    NodeHasSufficientPID      node/rail-k8s-worker                                             Node rail-k8s-worker status is now: NodeHasSufficientPID
+kube-system          41m         Normal    Created                   pod/kube-proxy-r77j4                                             Container created
+kube-system          41m         Normal    Created                   pod/kindnet-2jk7w                                                Container created
+kube-system          41m         Normal    SuccessfulCreate          daemonset/kube-proxy                                             Created pod: kube-proxy-lkhp7
+default              41m         Normal    NodeAllocatableEnforced   node/rail-k8s-worker2                                            Updated Node Allocatable limit across pods
+default              41m         Normal    NodeAllocatableEnforced   node/rail-k8s-worker                                             Updated Node Allocatable limit across pods
+kube-system          41m         Normal    Pulled                    pod/kube-proxy-r77j4                                             Container image "registry.k8s.io/kube-proxy:v1.36.4" already present on machine and can be accessed by the pod
+kube-system          41m         Normal    Scheduled                 pod/kube-proxy-hcqhc                                             Successfully assigned kube-system/kube-proxy-hcqhc to rail-k8s-worker2
+default              41m         Normal    NodeHasNoDiskPressure     node/rail-k8s-worker2                                            Node rail-k8s-worker2 status is now: NodeHasNoDiskPressure
+default              41m         Normal    NodeHasSufficientMemory   node/rail-k8s-worker2                                            Node rail-k8s-worker2 status is now: NodeHasSufficientMemory
+default              41m         Normal    NodeHasSufficientPID      node/rail-k8s-worker2                                            Node rail-k8s-worker2 status is now: NodeHasSufficientPID
+kube-system          41m         Normal    Scheduled                 pod/kindnet-6sm56                                                Successfully assigned kube-system/kindnet-6sm56 to rail-k8s-worker2
+kube-system          41m         Normal    SuccessfulCreate          daemonset/kindnet                                                Created pod: kindnet-6sm56
+kube-system          41m         Normal    SuccessfulCreate          daemonset/kube-proxy                                             Created pod: kube-proxy-hcqhc
+kube-system          41m         Warning   Failed                    pod/kindnet-6sm56                                                Error: services have not yet been read at least once, cannot construct envvars
+kube-system          41m         Normal    Pulled                    pod/kube-proxy-hcqhc                                             Container image "registry.k8s.io/kube-proxy:v1.36.4" already present on machine and can be accessed by the pod
+kube-system          41m         Warning   Failed                    pod/kube-proxy-hcqhc                                             Error: services have not yet been read at least once, cannot construct envvars
+kube-system          41m         Normal    Pulled                    pod/kindnet-6sm56                                                Container image "docker.io/kindest/kindnetd:v20260820-69b56db7" already present on machine and can be accessed by the pod
+kube-system          41m         Normal    Started                   pod/kube-proxy-hcqhc                                             Container started
+kube-system          41m         Normal    Pulled                    pod/kube-proxy-lkhp7                                             Container image "registry.k8s.io/kube-proxy:v1.36.4" already present on machine and can be accessed by the pod
+kube-system          41m         Normal    Created                   pod/kube-proxy-lkhp7                                             Container created
+default              41m         Normal    RegisteredNode            node/rail-k8s-worker2                                            Node rail-k8s-worker2 event: Registered Node rail-k8s-worker2 in Controller
+kube-system          41m         Normal    Created                   pod/kube-proxy-hcqhc                                             Container created
+kube-system          41m         Normal    Created                   pod/kindnet-6sm56                                                Container created
+kube-system          41m         Normal    Started                   pod/kindnet-6sm56                                                Container started
+kube-system          41m         Normal    Pulled                    pod/kindnet-rjgpp                                                Container image "docker.io/kindest/kindnetd:v20260820-69b56db7" already present on machine and can be accessed by the pod
+kube-system          41m         Normal    Started                   pod/kube-proxy-lkhp7                                             Container started
+default              41m         Normal    RegisteredNode            node/rail-k8s-worker                                             Node rail-k8s-worker event: Registered Node rail-k8s-worker in Controller
+kube-system          41m         Normal    Started                   pod/kindnet-rjgpp                                                Container started
+kube-system          41m         Normal    Created                   pod/kindnet-rjgpp                                                Container created
+default              41m         Normal    NodeReady                 node/rail-k8s-control-plane                                      Node rail-k8s-control-plane status is now: NodeReady
+kube-system          41m         Normal    Scheduled                 pod/coredns-589f44dc88-7hjlq                                     Successfully assigned kube-system/coredns-589f44dc88-7hjlq to rail-k8s-control-plane
+kube-system          41m         Normal    Scheduled                 pod/coredns-589f44dc88-gmqdr                                     Successfully assigned kube-system/coredns-589f44dc88-gmqdr to rail-k8s-control-plane
+local-path-storage   41m         Normal    Scheduled                 pod/local-path-provisioner-56c4685b7c-7td68                      Successfully assigned local-path-storage/local-path-provisioner-56c4685b7c-7td68 to rail-k8s-control-plane
+kube-system          41m         Normal    Pulled                    pod/coredns-589f44dc88-gmqdr                                     Container image "registry.k8s.io/coredns/coredns:v1.14.2" already present on machine and can be accessed by the pod
+kube-system          41m         Normal    Created                   pod/coredns-589f44dc88-gmqdr                                     Container created
+local-path-storage   41m         Normal    Created                   pod/local-path-provisioner-56c4685b7c-7td68                      Container created
+local-path-storage   41m         Normal    Started                   pod/local-path-provisioner-56c4685b7c-7td68                      Container started
+kube-system          41m         Warning   Unhealthy                 pod/coredns-589f44dc88-gmqdr                                     Readiness probe failed: Get "http://10.244.0.4:8181/ready": dial tcp 10.244.0.4:8181: connect: connection refused
+kube-system          41m         Normal    Started                   pod/coredns-589f44dc88-gmqdr                                     Container started
+kube-system          41m         Normal    Pulled                    pod/coredns-589f44dc88-7hjlq                                     Container image "registry.k8s.io/coredns/coredns:v1.14.2" already present on machine and can be accessed by the pod
+kube-system          41m         Normal    Created                   pod/coredns-589f44dc88-7hjlq                                     Container created
+kube-system          41m         Normal    Started                   pod/coredns-589f44dc88-7hjlq                                     Container started
+kube-system          41m         Warning   Unhealthy                 pod/coredns-589f44dc88-7hjlq                                     Readiness probe failed: Get "http://10.244.0.2:8181/ready": dial tcp 10.244.0.2:8181: connect: connection refused
+local-path-storage   41m         Normal    Pulled                    pod/local-path-provisioner-56c4685b7c-7td68                      Container image "docker.io/kindest/local-path-provisioner:v20260820-69b56db7" already present on machine and can be accessed by the pod
+default              41m         Normal    NodeReady                 node/rail-k8s-worker2                                            Node rail-k8s-worker2 status is now: NodeReady
+default              41m         Normal    NodeReady                 node/rail-k8s-worker                                             Node rail-k8s-worker status is now: NodeReady
+monitoring           39m         Normal    Pulling                   pod/kps-admission-create-l8j8b                                   Pulling image "ghcr.io/jkroepke/kube-webhook-certgen:1.11.1"
+monitoring           39m         Normal    Scheduled                 pod/kps-admission-create-l8j8b                                   Successfully assigned monitoring/kps-admission-create-l8j8b to rail-k8s-worker2
+monitoring           39m         Normal    SuccessfulCreate          job/kps-admission-create                                         Created pod: kps-admission-create-l8j8b
+monitoring           39m         Normal    Created                   pod/kps-admission-create-l8j8b                                   Container created
+monitoring           39m         Normal    Started                   pod/kps-admission-create-l8j8b                                   Container started
+monitoring           39m         Normal    Pulled                    pod/kps-admission-create-l8j8b                                   Successfully pulled image "ghcr.io/jkroepke/kube-webhook-certgen:1.11.1" in 1.208s (1.208s including waiting). Image size: 8327352 bytes.
+monitoring           39m         Normal    Scheduled                 pod/kps-prometheus-node-exporter-7xxpm                           Successfully assigned monitoring/kps-prometheus-node-exporter-7xxpm to rail-k8s-worker
+monitoring           39m         Normal    Scheduled                 pod/kps-prometheus-node-exporter-ssskg                           Successfully assigned monitoring/kps-prometheus-node-exporter-ssskg to rail-k8s-worker2
+monitoring           39m         Normal    ScalingReplicaSet         deployment/kps-kube-state-metrics                                Scaled up replica set kps-kube-state-metrics-5ffdd589d6 from 0 to 1
+monitoring           39m         Normal    Scheduled                 pod/kps-operator-6c8f57b85c-zqtmv                                Successfully assigned monitoring/kps-operator-6c8f57b85c-zqtmv to rail-k8s-worker2
+monitoring           39m         Normal    Completed                 job/kps-admission-create                                         Job completed
+monitoring           39m         Normal    SuccessfulCreate          replicaset/kps-kube-state-metrics-5ffdd589d6                     Created pod: kps-kube-state-metrics-5ffdd589d6-tp69q
+monitoring           39m         Normal    Scheduled                 pod/kps-kube-state-metrics-5ffdd589d6-tp69q                      Successfully assigned monitoring/kps-kube-state-metrics-5ffdd589d6-tp69q to rail-k8s-worker
+monitoring           39m         Normal    SuccessfulCreate          replicaset/kps-operator-6c8f57b85c                               Created pod: kps-operator-6c8f57b85c-zqtmv
+monitoring           39m         Normal    ScalingReplicaSet         deployment/kps-operator                                          Scaled up replica set kps-operator-6c8f57b85c from 0 to 1
+monitoring           39m         Normal    SuccessfulCreate          daemonset/kps-prometheus-node-exporter                           Created pod: kps-prometheus-node-exporter-7xxpm
+monitoring           39m         Normal    SuccessfulCreate          daemonset/kps-prometheus-node-exporter                           Created pod: kps-prometheus-node-exporter-mbx7t
+monitoring           39m         Normal    Scheduled                 pod/kps-prometheus-node-exporter-mbx7t                           Successfully assigned monitoring/kps-prometheus-node-exporter-mbx7t to rail-k8s-control-plane
+monitoring           39m         Normal    SuccessfulCreate          daemonset/kps-prometheus-node-exporter                           Created pod: kps-prometheus-node-exporter-ssskg
+monitoring           39m         Warning   FailedMount               pod/kps-operator-6c8f57b85c-zqtmv                                MountVolume.SetUp failed for volume "kube-api-access-nsp9c" : failed to sync configmap cache: timed out waiting for the condition
+monitoring           39m         Normal    Pulling                   pod/kps-prometheus-node-exporter-ssskg                           Pulling image "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+monitoring           39m         Normal    Pulling                   pod/kps-prometheus-node-exporter-mbx7t                           Pulling image "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+monitoring           39m         Normal    Pulling                   pod/kps-prometheus-node-exporter-7xxpm                           Pulling image "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+monitoring           39m         Normal    Pulling                   pod/kps-kube-state-metrics-5ffdd589d6-tp69q                      Pulling image "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
+monitoring           39m         Warning   FailedMount               pod/kps-operator-6c8f57b85c-zqtmv                                MountVolume.SetUp failed for volume "tls-secret" : failed to sync secret cache: timed out waiting for the condition
+monitoring           39m         Normal    Pulling                   pod/kps-operator-6c8f57b85c-zqtmv                                Pulling image "quay.io/prometheus-operator/prometheus-operator:v0.95.2"
+monitoring           39m         Warning   Unhealthy                 pod/kps-prometheus-node-exporter-7xxpm                           Readiness probe failed: Get "http://172.18.0.4:9100/": dial tcp 172.18.0.4:9100: connect: connection refused
+monitoring           39m         Normal    Created                   pod/kps-prometheus-node-exporter-mbx7t                           Container created
+monitoring           39m         Normal    Pulled                    pod/kps-kube-state-metrics-5ffdd589d6-tp69q                      Successfully pulled image "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0" in 828ms (2.626s including waiting). Image size: 17271520 bytes.
+monitoring           39m         Normal    Created                   pod/kps-kube-state-metrics-5ffdd589d6-tp69q                      Container created
+monitoring           39m         Normal    Started                   pod/kps-kube-state-metrics-5ffdd589d6-tp69q                      Container started
+monitoring           39m         Warning   Unhealthy                 pod/kps-prometheus-node-exporter-ssskg                           Readiness probe failed: Get "http://172.18.0.2:9100/": dial tcp 172.18.0.2:9100: connect: connection refused
+monitoring           39m         Normal    Started                   pod/kps-prometheus-node-exporter-ssskg                           Container started
+monitoring           39m         Normal    Created                   pod/kps-prometheus-node-exporter-ssskg                           Container created
+monitoring           39m         Normal    Pulled                    pod/kps-prometheus-node-exporter-ssskg                           Successfully pulled image "quay.io/prometheus/node-exporter:v1.13.1-distroless" in 1.829s (1.829s including waiting). Image size: 13168944 bytes.
+monitoring           39m         Warning   Unhealthy                 pod/kps-prometheus-node-exporter-mbx7t                           Readiness probe failed: Get "http://172.18.0.3:9100/": dial tcp 172.18.0.3:9100: connect: connection refused
+monitoring           39m         Normal    Started                   pod/kps-prometheus-node-exporter-mbx7t                           Container started
+monitoring           39m         Normal    Pulled                    pod/kps-prometheus-node-exporter-7xxpm                           Successfully pulled image "quay.io/prometheus/node-exporter:v1.13.1-distroless" in 1.841s (1.842s including waiting). Image size: 13168944 bytes.
+monitoring           39m         Normal    Pulled                    pod/kps-prometheus-node-exporter-mbx7t                           Successfully pulled image "quay.io/prometheus/node-exporter:v1.13.1-distroless" in 1.9s (1.9s including waiting). Image size: 13168944 bytes.
+monitoring           39m         Normal    Started                   pod/kps-prometheus-node-exporter-7xxpm                           Container started
+monitoring           39m         Normal    Created                   pod/kps-prometheus-node-exporter-7xxpm                           Container created
+monitoring           39m         Normal    Created                   pod/kps-operator-6c8f57b85c-zqtmv                                Container created
+monitoring           39m         Normal    Pulled                    pod/kps-operator-6c8f57b85c-zqtmv                                Successfully pulled image "quay.io/prometheus-operator/prometheus-operator:v0.95.2" in 1.903s (2.174s including waiting). Image size: 20491005 bytes.
+monitoring           39m         Warning   Unhealthy                 pod/kps-operator-6c8f57b85c-zqtmv                                Readiness probe failed: Get "https://10.244.2.3:10250/healthz": dial tcp 10.244.2.3:10250: connect: connection refused
+monitoring           39m         Normal    Started                   pod/kps-operator-6c8f57b85c-zqtmv                                Container started
+monitoring           39m         Normal    Scheduled                 pod/prometheus-kps-prometheus-0                                  Successfully assigned monitoring/prometheus-kps-prometheus-0 to rail-k8s-worker2
+monitoring           39m         Normal    Pulling                   pod/prometheus-kps-prometheus-0                                  Pulling image "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2"
+monitoring           39m         Normal    SuccessfulCreate          statefulset/prometheus-kps-prometheus                            Create Pod prometheus-kps-prometheus-0 in StatefulSet prometheus-kps-prometheus successful
+monitoring           39m         Normal    Scheduled                 pod/alertmanager-kps-alertmanager-0                              Successfully assigned monitoring/alertmanager-kps-alertmanager-0 to rail-k8s-worker
+monitoring           39m         Normal    Pulling                   pod/alertmanager-kps-alertmanager-0                              Pulling image "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2"
+monitoring           39m         Normal    Started                   pod/alertmanager-kps-alertmanager-0                              Container started
+monitoring           39m         Normal    Created                   pod/prometheus-kps-prometheus-0                                  Container created
+monitoring           39m         Normal    Started                   pod/prometheus-kps-prometheus-0                                  Container started
+monitoring           39m         Normal    Pulled                    pod/prometheus-kps-prometheus-0                                  Successfully pulled image "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2" in 2.635s (2.635s including waiting). Image size: 13364839 bytes.
+monitoring           39m         Normal    Created                   pod/alertmanager-kps-alertmanager-0                              Container created
+monitoring           39m         Normal    Pulled                    pod/alertmanager-kps-alertmanager-0                              Successfully pulled image "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2" in 1.824s (1.824s including waiting). Image size: 13364839 bytes.
+monitoring           39m         Normal    Pulling                   pod/alertmanager-kps-alertmanager-0                              Pulling image "quay.io/prometheus/alertmanager:v0.35.0"
+monitoring           39m         Normal    Pulling                   pod/prometheus-kps-prometheus-0                                  Pulling image "quay.io/prometheus/prometheus:v3.16.0-distroless"
+monitoring           39m         Normal    Created                   pod/alertmanager-kps-alertmanager-0                              Container created
+monitoring           39m         Normal    Started                   pod/alertmanager-kps-alertmanager-0                              Container started
+monitoring           39m         Normal    Created                   pod/alertmanager-kps-alertmanager-0                              Container created
+monitoring           39m         Normal    Pulled                    pod/alertmanager-kps-alertmanager-0                              Successfully pulled image "quay.io/prometheus/alertmanager:v0.35.0" in 3.2s (3.2s including waiting). Image size: 40950743 bytes.
+monitoring           39m         Normal    Pulled                    pod/alertmanager-kps-alertmanager-0                              Container image "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2" already present on machine and can be accessed by the pod
+monitoring           39m         Normal    Started                   pod/alertmanager-kps-alertmanager-0                              Container started
+monitoring           39m         Normal    Pulling                   pod/kps-admission-patch-wr98t                                    Pulling image "ghcr.io/jkroepke/kube-webhook-certgen:1.11.1"
+monitoring           39m         Normal    Started                   pod/prometheus-kps-prometheus-0                                  Container started
+monitoring           39m         Normal    Pulled                    pod/prometheus-kps-prometheus-0                                  Container image "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2" already present on machine and can be accessed by the pod
+monitoring           39m         Normal    Started                   pod/prometheus-kps-prometheus-0                                  Container started
+monitoring           39m         Normal    Created                   pod/prometheus-kps-prometheus-0                                  Container created
+monitoring           39m         Normal    Created                   pod/prometheus-kps-prometheus-0                                  Container created
+monitoring           39m         Normal    Pulled                    pod/prometheus-kps-prometheus-0                                  Successfully pulled image "quay.io/prometheus/prometheus:v3.16.0-distroless" in 6.176s (6.176s including waiting). Image size: 106374812 bytes.
+monitoring           39m         Normal    Scheduled                 pod/kps-admission-patch-wr98t                                    Successfully assigned monitoring/kps-admission-patch-wr98t to rail-k8s-worker
+monitoring           39m         Normal    SuccessfulCreate          job/kps-admission-patch                                          Created pod: kps-admission-patch-wr98t
+monitoring           39m         Normal    Started                   pod/kps-admission-patch-wr98t                                    Container started
+monitoring           39m         Normal    Created                   pod/kps-admission-patch-wr98t                                    Container created
+monitoring           39m         Normal    Pulled                    pod/kps-admission-patch-wr98t                                    Successfully pulled image "ghcr.io/jkroepke/kube-webhook-certgen:1.11.1" in 999ms (999ms including waiting). Image size: 8327352 bytes.
+monitoring           39m         Normal    Completed                 job/kps-admission-patch                                          Job completed
+kube-system          39m         Normal    Scheduled                 pod/metrics-server-787464487-sddmf                               Successfully assigned kube-system/metrics-server-787464487-sddmf to rail-k8s-worker
+kube-system          39m         Normal    ScalingReplicaSet         deployment/metrics-server                                        Scaled up replica set metrics-server-787464487 from 0 to 1
+kube-system          39m         Normal    SuccessfulCreate          replicaset/metrics-server-787464487                              Created pod: metrics-server-787464487-sddmf
+kube-system          39m         Normal    Pulling                   pod/metrics-server-787464487-sddmf                               Pulling image "registry.k8s.io/metrics-server/metrics-server:v0.9.0"
+kube-system          39m         Normal    Created                   pod/metrics-server-787464487-sddmf                               Container created
+kube-system          39m         Normal    Pulled                    pod/metrics-server-787464487-sddmf                               Successfully pulled image "registry.k8s.io/metrics-server/metrics-server:v0.9.0" in 884ms (884ms including waiting). Image size: 20915021 bytes.
+kube-system          39m         Normal    Started                   pod/metrics-server-787464487-sddmf                               Container started
+keda                 38m         Normal    Scheduled                 pod/keda-operator-79b5b67dd5-j78f9                               Successfully assigned keda/keda-operator-79b5b67dd5-j78f9 to rail-k8s-worker
+keda                 38m         Normal    Scheduled                 pod/keda-admission-webhooks-8f4f6bd68-mttcc                      Successfully assigned keda/keda-admission-webhooks-8f4f6bd68-mttcc to rail-k8s-worker
+keda                 38m         Normal    ScalingReplicaSet         deployment/keda-operator-metrics-apiserver                       Scaled up replica set keda-operator-metrics-apiserver-67788c489c from 0 to 1
+keda                 38m         Normal    ScalingReplicaSet         deployment/keda-admission-webhooks                               Scaled up replica set keda-admission-webhooks-8f4f6bd68 from 0 to 1
+keda                 38m         Normal    Scheduled                 pod/keda-operator-metrics-apiserver-67788c489c-xznfx             Successfully assigned keda/keda-operator-metrics-apiserver-67788c489c-xznfx to rail-k8s-worker
+keda                 38m         Normal    SuccessfulCreate          replicaset/keda-operator-metrics-apiserver-67788c489c            Created pod: keda-operator-metrics-apiserver-67788c489c-xznfx
+keda                 38m         Normal    ScalingReplicaSet         deployment/keda-operator                                         Scaled up replica set keda-operator-79b5b67dd5 from 0 to 1
+keda                 38m         Normal    SuccessfulCreate          replicaset/keda-admission-webhooks-8f4f6bd68                     Created pod: keda-admission-webhooks-8f4f6bd68-mttcc
+keda                 38m         Normal    SuccessfulCreate          replicaset/keda-operator-79b5b67dd5                              Created pod: keda-operator-79b5b67dd5-j78f9
+keda                 38m         Warning   FailedMount               pod/keda-operator-metrics-apiserver-67788c489c-xznfx             MountVolume.SetUp failed for volume "certificates" : secret "kedaorg-certs" not found
+keda                 38m         Normal    Pulled                    pod/keda-operator-79b5b67dd5-j78f9                               Successfully pulled image "ghcr.io/kedacore/keda:2.21.1" in 3.42s (3.42s including waiting). Image size: 93746265 bytes.
+keda                 38m         Normal    LeaderElection            lease/operator.keda.sh                                           keda-operator-79b5b67dd5-j78f9_f94842db-9fae-4c1e-901d-ddb78f4e9ec3 became leader
+keda                 38m         Warning   FailedMount               pod/keda-admission-webhooks-8f4f6bd68-mttcc                      MountVolume.SetUp failed for volume "certificates" : secret "kedaorg-certs" not found
+keda                 38m         Normal    Pulled                    pod/keda-operator-79b5b67dd5-j78f9                               Successfully pulled image "ghcr.io/kedacore/keda:2.21.1" in 303ms (303ms including waiting). Image size: 93746265 bytes.
+keda                 38m         Normal    Started                   pod/keda-operator-79b5b67dd5-j78f9                               Container started
+keda                 38m         Normal    Created                   pod/keda-operator-79b5b67dd5-j78f9                               Container created
+keda                 38m         Normal    Pulling                   pod/keda-operator-79b5b67dd5-j78f9                               Pulling image "ghcr.io/kedacore/keda:2.21.1"
+keda                 38m         Normal    Pulling                   pod/keda-operator-metrics-apiserver-67788c489c-xznfx             Pulling image "ghcr.io/kedacore/keda-metrics-apiserver:2.21.1"
+keda                 38m         Normal    Pulling                   pod/keda-admission-webhooks-8f4f6bd68-mttcc                      Pulling image "ghcr.io/kedacore/keda-admission-webhooks:2.21.1"
+keda                 38m         Normal    Pulled                    pod/keda-admission-webhooks-8f4f6bd68-mttcc                      Successfully pulled image "ghcr.io/kedacore/keda-admission-webhooks:2.21.1" in 1.987s (1.987s including waiting). Image size: 29434834 bytes.
+keda                 38m         Normal    Created                   pod/keda-admission-webhooks-8f4f6bd68-mttcc                      Container created
+keda                 38m         Normal    Started                   pod/keda-admission-webhooks-8f4f6bd68-mttcc                      Container started
+keda                 38m         Normal    Started                   pod/keda-operator-metrics-apiserver-67788c489c-xznfx             Container started
+keda                 38m         Normal    Created                   pod/keda-operator-metrics-apiserver-67788c489c-xznfx             Container created
+keda                 38m         Normal    Pulled                    pod/keda-operator-metrics-apiserver-67788c489c-xznfx             Successfully pulled image "ghcr.io/kedacore/keda-metrics-apiserver:2.21.1" in 2.95s (4.931s including waiting). Image size: 69047094 bytes.
+keda                 38m         Normal    LeaderElection            lease/operator.keda.sh                                           keda-operator-79b5b67dd5-j78f9_1fd21241-61d9-4c72-9a53-e1d8d2ba165e became leader
+rail                 38m         Normal    Scheduled                 pod/rail-rag-index-0388fb62-gtkj5                                Successfully assigned rail/rail-rag-index-0388fb62-gtkj5 to rail-k8s-worker2
+rail                 38m         Normal    WaitForFirstConsumer      persistentvolumeclaim/data-rail-rag-qdrant-0                     waiting for first consumer to be created before binding
+rail                 38m         Normal    Scheduled                 pod/rail-rag-api-5886665dd8-ltxlw                                Successfully assigned rail/rail-rag-api-5886665dd8-ltxlw to rail-k8s-worker
+rail                 38m         Normal    Scheduled                 pod/rail-rag-api-5886665dd8-fh4dt                                Successfully assigned rail/rail-rag-api-5886665dd8-fh4dt to rail-k8s-worker2
+rail                 38m         Normal    SuccessfulCreate          job/rail-rag-index-0388fb62                                      Created pod: rail-rag-index-0388fb62-gtkj5
+rail                 38m         Normal    Scheduled                 pod/rail-rag-api-5886665dd8-n4nff                                Successfully assigned rail/rail-rag-api-5886665dd8-n4nff to rail-k8s-worker
+rail                 38m         Normal    SuccessfulCreate          replicaset/rail-rag-api-5886665dd8                               Created pod: rail-rag-api-5886665dd8-fh4dt
+rail                 38m         Normal    SuccessfulCreate          replicaset/rail-rag-api-5886665dd8                               Created pod: rail-rag-api-5886665dd8-n4nff
+rail                 38m         Normal    NoPods                    poddisruptionbudget/rail-rag-api                                 No matching pods found
+rail                 38m         Normal    ScalingReplicaSet         deployment/rail-rag-api                                          Scaled up replica set rail-rag-api-5886665dd8 from 0 to 3
+rail                 38m         Normal    SuccessfulCreate          statefulset/rail-rag-qdrant                                      Create Claim data-rail-rag-qdrant-0 Pod rail-rag-qdrant-0 in StatefulSet rail-rag-qdrant success
+rail                 38m         Normal    Provisioning              persistentvolumeclaim/data-rail-rag-qdrant-0                     External provisioner is provisioning volume for claim "rail/data-rail-rag-qdrant-0"
+rail                 38m         Normal    ExternalProvisioning      persistentvolumeclaim/data-rail-rag-qdrant-0                     Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+rail                 38m         Normal    SuccessfulCreate          replicaset/rail-rag-api-5886665dd8                               Created pod: rail-rag-api-5886665dd8-ltxlw
+rail                 38m         Normal    Created                   pod/rail-rag-api-5886665dd8-fh4dt                                Container created
+rail                 38m         Normal    Pulled                    pod/rail-rag-api-5886665dd8-ltxlw                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 38m         Normal    Created                   pod/rail-rag-index-0388fb62-gtkj5                                Container created
+local-path-storage   38m         Normal    Started                   pod/helper-pod-create-pvc-17587fdf-1b0c-464f-af89-93a60d582fc9   Container started
+local-path-storage   38m         Normal    Created                   pod/helper-pod-create-pvc-17587fdf-1b0c-464f-af89-93a60d582fc9   Container created
+local-path-storage   38m         Normal    Pulled                    pod/helper-pod-create-pvc-17587fdf-1b0c-464f-af89-93a60d582fc9   Container image "docker.io/kindest/local-path-helper:v20260131-7181c60a" already present on machine and can be accessed by the pod
+rail                 38m         Normal    Pulled                    pod/rail-rag-api-5886665dd8-fh4dt                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 38m         Normal    Pulled                    pod/rail-rag-index-0388fb62-gtkj5                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 38m         Normal    Created                   pod/rail-rag-api-5886665dd8-ltxlw                                Container created
+rail                 38m         Normal    Started                   pod/rail-rag-api-5886665dd8-ltxlw                                Container started
+rail                 38m         Normal    Started                   pod/rail-rag-api-5886665dd8-n4nff                                Container started
+rail                 38m         Normal    Started                   pod/rail-rag-index-0388fb62-gtkj5                                Container started
+rail                 38m         Normal    Pulled                    pod/rail-rag-api-5886665dd8-n4nff                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 38m         Normal    Started                   pod/rail-rag-api-5886665dd8-fh4dt                                Container started
+rail                 38m         Normal    Created                   pod/rail-rag-api-5886665dd8-n4nff                                Container created
+rail                 38m         Normal    Scheduled                 pod/rail-rag-qdrant-0                                            Successfully assigned rail/rail-rag-qdrant-0 to rail-k8s-worker2
+rail                 38m         Normal    ProvisioningSucceeded     persistentvolumeclaim/data-rail-rag-qdrant-0                     Successfully provisioned volume pvc-17587fdf-1b0c-464f-af89-93a60d582fc9
+rail                 38m         Normal    Pulling                   pod/rail-rag-qdrant-0                                            Pulling image "qdrant/qdrant:v1.19.1"
+rail                 38m         Normal    Pulled                    pod/rail-rag-qdrant-0                                            Successfully pulled image "qdrant/qdrant:v1.19.1" in 2.655s (2.655s including waiting). Image size: 73554091 bytes.
+rail                 38m         Normal    Created                   pod/rail-rag-qdrant-0                                            Container created
+rail                 38m         Normal    Started                   pod/rail-rag-qdrant-0                                            Container started
+rail                 36m         Warning   Unhealthy                 pod/rail-rag-api-5886665dd8-ltxlw                                Startup probe failed: HTTP probe failed with statuscode: 503
+rail                 36m         Warning   Unhealthy                 pod/rail-rag-api-5886665dd8-n4nff                                Startup probe failed: HTTP probe failed with statuscode: 503
+rail                 36m         Warning   Unhealthy                 pod/rail-rag-api-5886665dd8-fh4dt                                Startup probe failed: HTTP probe failed with statuscode: 503
+rail                 35m         Normal    Completed                 job/rail-rag-index-0388fb62                                      Job completed
+rail                 35m         Normal    Scheduled                 pod/k6-chaos-qdrant-r1                                           Successfully assigned rail/k6-chaos-qdrant-r1 to rail-k8s-worker2
+rail                 35m         Normal    Pulling                   pod/k6-chaos-qdrant-r1                                           Pulling image "grafana/k6:2.4.0"
+rail                 35m         Normal    Started                   pod/k6-chaos-qdrant-r1                                           Container started
+rail                 35m         Normal    Created                   pod/k6-chaos-qdrant-r1                                           Container created
+rail                 35m         Normal    Pulled                    pod/k6-chaos-qdrant-r1                                           Successfully pulled image "grafana/k6:2.4.0" in 2.212s (2.212s including waiting). Image size: 33923262 bytes.
+rail                 34m         Normal    Killing                   pod/rail-rag-qdrant-0                                            Stopping container qdrant
+rail                 34m         Normal    Scheduled                 pod/rail-rag-qdrant-0                                            Successfully assigned rail/rail-rag-qdrant-0 to rail-k8s-worker2
+rail                 34m         Normal    Created                   pod/rail-rag-qdrant-0                                            Container created
+rail                 34m         Normal    Started                   pod/rail-rag-qdrant-0                                            Container started
+rail                 34m         Normal    Pulled                    pod/rail-rag-qdrant-0                                            Container image "qdrant/qdrant:v1.19.1" already present on machine and can be accessed by the pod
+rail                 29m         Normal    Started                   pod/k6-chaos-qdrant-r2                                           Container started
+rail                 29m         Normal    Scheduled                 pod/k6-chaos-qdrant-r2                                           Successfully assigned rail/k6-chaos-qdrant-r2 to rail-k8s-worker2
+rail                 29m         Normal    Pulled                    pod/k6-chaos-qdrant-r2                                           Container image "grafana/k6:2.4.0" already present on machine and can be accessed by the pod
+rail                 29m         Normal    Created                   pod/k6-chaos-qdrant-r2                                           Container created
+rail                 28m         Normal    Killing                   pod/rail-rag-qdrant-0                                            Stopping container qdrant
+rail                 28m         Normal    Pulled                    pod/rail-rag-qdrant-0                                            Container image "qdrant/qdrant:v1.19.1" already present on machine and can be accessed by the pod
+rail                 28m         Normal    Created                   pod/rail-rag-qdrant-0                                            Container created
+rail                 28m         Normal    Started                   pod/rail-rag-qdrant-0                                            Container started
+rail                 28m         Normal    Scheduled                 pod/rail-rag-qdrant-0                                            Successfully assigned rail/rail-rag-qdrant-0 to rail-k8s-worker2
+rail                 24m         Normal    Created                   pod/k6-chaos-qdrant-r3                                           Container created
+rail                 24m         Normal    Started                   pod/k6-chaos-qdrant-r3                                           Container started
+rail                 24m         Normal    Pulled                    pod/k6-chaos-qdrant-r3                                           Container image "grafana/k6:2.4.0" already present on machine and can be accessed by the pod
+rail                 24m         Normal    Scheduled                 pod/k6-chaos-qdrant-r3                                           Successfully assigned rail/k6-chaos-qdrant-r3 to rail-k8s-worker2
+rail                 22m         Normal    Killing                   pod/rail-rag-qdrant-0                                            Stopping container qdrant
+rail                 22m         Normal    Scheduled                 pod/rail-rag-qdrant-0                                            Successfully assigned rail/rail-rag-qdrant-0 to rail-k8s-worker2
+rail                 22m         Normal    Pulled                    pod/rail-rag-qdrant-0                                            Container image "qdrant/qdrant:v1.19.1" already present on machine and can be accessed by the pod
+rail                 22m         Normal    Started                   pod/rail-rag-qdrant-0                                            Container started
+rail                 22m         Normal    Created                   pod/rail-rag-qdrant-0                                            Container created
+rail                 22m         Normal    SuccessfulCreate          statefulset/rail-rag-qdrant                                      Create Pod rail-rag-qdrant-0 in StatefulSet rail-rag-qdrant successful
+rail                 18m         Normal    Started                   pod/k6-chaos-drain-r1                                            Container started
+rail                 18m         Normal    Created                   pod/k6-chaos-drain-r1                                            Container created
+rail                 18m         Normal    Pulled                    pod/k6-chaos-drain-r1                                            Container image "grafana/k6:2.4.0" already present on machine and can be accessed by the pod
+rail                 18m         Normal    Scheduled                 pod/k6-chaos-drain-r1                                            Successfully assigned rail/k6-chaos-drain-r1 to rail-k8s-worker2
+monitoring           16m         Normal    SuccessfulCreate          replicaset/kps-kube-state-metrics-5ffdd589d6                     Created pod: kps-kube-state-metrics-5ffdd589d6-bb6bt
+keda                 16m         Normal    Killing                   pod/keda-admission-webhooks-8f4f6bd68-mttcc                      Stopping container keda-admission-webhooks
+monitoring           16m         Normal    Scheduled                 pod/kps-kube-state-metrics-5ffdd589d6-bb6bt                      Successfully assigned monitoring/kps-kube-state-metrics-5ffdd589d6-bb6bt to rail-k8s-worker2
+rail                 16m         Normal    SuccessfulCreate          replicaset/rail-rag-api-5886665dd8                               Created pod: rail-rag-api-5886665dd8-7sl4d
+monitoring           16m         Normal    Killing                   pod/kps-kube-state-metrics-5ffdd589d6-tp69q                      Stopping container kube-state-metrics
+keda                 16m         Normal    Pulling                   pod/keda-operator-79b5b67dd5-5zg6d                               Pulling image "ghcr.io/kedacore/keda:2.21.1"
+keda                 16m         Normal    SuccessfulCreate          replicaset/keda-operator-metrics-apiserver-67788c489c            Created pod: keda-operator-metrics-apiserver-67788c489c-g2ngr
+keda                 16m         Normal    Scheduled                 pod/keda-operator-79b5b67dd5-5zg6d                               Successfully assigned keda/keda-operator-79b5b67dd5-5zg6d to rail-k8s-worker2
+keda                 16m         Normal    SuccessfulCreate          replicaset/keda-admission-webhooks-8f4f6bd68                     Created pod: keda-admission-webhooks-8f4f6bd68-rhkwb
+kube-system          16m         Normal    Scheduled                 pod/metrics-server-787464487-q9b8n                               Successfully assigned kube-system/metrics-server-787464487-q9b8n to rail-k8s-worker2
+keda                 16m         Normal    Pulling                   pod/keda-admission-webhooks-8f4f6bd68-rhkwb                      Pulling image "ghcr.io/kedacore/keda-admission-webhooks:2.21.1"
+keda                 16m         Normal    Scheduled                 pod/keda-admission-webhooks-8f4f6bd68-rhkwb                      Successfully assigned keda/keda-admission-webhooks-8f4f6bd68-rhkwb to rail-k8s-worker2
+keda                 16m         Warning   Unhealthy                 pod/keda-admission-webhooks-8f4f6bd68-mttcc                      Readiness probe failed: Get "http://10.244.1.7:8081/readyz": dial tcp 10.244.1.7:8081: connect: connection refused
+monitoring           16m         Normal    SuccessfulCreate          statefulset/alertmanager-kps-alertmanager                        Create Pod alertmanager-kps-alertmanager-0 in StatefulSet alertmanager-kps-alertmanager successful
+rail                 16m         Normal    Scheduled                 pod/rail-rag-api-5886665dd8-7sl4d                                Successfully assigned rail/rail-rag-api-5886665dd8-7sl4d to rail-k8s-worker2
+monitoring           16m         Normal    Scheduled                 pod/alertmanager-kps-alertmanager-0                              Successfully assigned monitoring/alertmanager-kps-alertmanager-0 to rail-k8s-worker2
+monitoring           16m         Warning   Unhealthy                 pod/alertmanager-kps-alertmanager-0                              Readiness probe failed: Get "http://10.244.1.3:9093/-/ready": dial tcp 10.244.1.3:9093: connect: connection refused
+monitoring           16m         Normal    Killing                   pod/alertmanager-kps-alertmanager-0                              Stopping container config-reloader
+rail                 16m         Normal    Killing                   pod/rail-rag-api-5886665dd8-ltxlw                                Stopping container api
+monitoring           16m         Normal    Killing                   pod/alertmanager-kps-alertmanager-0                              Stopping container alertmanager
+keda                 16m         Normal    Killing                   pod/keda-operator-79b5b67dd5-j78f9                               Stopping container keda-operator
+keda                 16m         Warning   Unhealthy                 pod/keda-operator-79b5b67dd5-j78f9                               Readiness probe failed: Get "http://10.244.1.6:8081/readyz": dial tcp 10.244.1.6:8081: connect: connection refused
+keda                 16m         Normal    SuccessfulCreate          replicaset/keda-operator-79b5b67dd5                              Created pod: keda-operator-79b5b67dd5-5zg6d
+keda                 16m         Normal    Scheduled                 pod/keda-operator-metrics-apiserver-67788c489c-g2ngr             Successfully assigned keda/keda-operator-metrics-apiserver-67788c489c-g2ngr to rail-k8s-worker2
+keda                 16m         Normal    Pulling                   pod/keda-operator-metrics-apiserver-67788c489c-g2ngr             Pulling image "ghcr.io/kedacore/keda-metrics-apiserver:2.21.1"
+keda                 16m         Normal    Killing                   pod/keda-operator-metrics-apiserver-67788c489c-xznfx             Stopping container keda-operator-metrics-apiserver
+kube-system          16m         Normal    SuccessfulCreate          replicaset/metrics-server-787464487                              Created pod: metrics-server-787464487-q9b8n
+kube-system          16m         Normal    Killing                   pod/metrics-server-787464487-sddmf                               Stopping container metrics-server
+monitoring           16m         Normal    Pulling                   pod/kps-kube-state-metrics-5ffdd589d6-bb6bt                      Pulling image "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
+keda                 16m         Warning   Unhealthy                 pod/keda-operator-metrics-apiserver-67788c489c-xznfx             Readiness probe failed: Get "https://10.244.1.8:6443/readyz": dial tcp 10.244.1.8:6443: connect: connection refused
+monitoring           16m         Normal    Pulling                   pod/alertmanager-kps-alertmanager-0                              Pulling image "quay.io/prometheus/alertmanager:v0.35.0"
+monitoring           16m         Normal    Started                   pod/alertmanager-kps-alertmanager-0                              Container started
+monitoring           16m         Normal    Created                   pod/alertmanager-kps-alertmanager-0                              Container created
+monitoring           16m         Normal    Pulled                    pod/alertmanager-kps-alertmanager-0                              Container image "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2" already present on machine and can be accessed by the pod
+kube-system          16m         Normal    Pulling                   pod/metrics-server-787464487-q9b8n                               Pulling image "registry.k8s.io/metrics-server/metrics-server:v0.9.0"
+rail                 16m         Normal    Pulled                    pod/rail-rag-api-5886665dd8-7sl4d                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 16m         Normal    Created                   pod/rail-rag-api-5886665dd8-7sl4d                                Container created
+rail                 16m         Normal    Started                   pod/rail-rag-api-5886665dd8-7sl4d                                Container started
+keda                 16m         Normal    Started                   pod/keda-operator-79b5b67dd5-5zg6d                               Container started
+keda                 16m         Normal    Pulled                    pod/keda-operator-79b5b67dd5-5zg6d                               Successfully pulled image "ghcr.io/kedacore/keda:2.21.1" in 4.075s (4.075s including waiting). Image size: 93746265 bytes.
+keda                 16m         Normal    Created                   pod/keda-operator-79b5b67dd5-5zg6d                               Container created
+rail                 16m         Warning   Unhealthy                 pod/rail-rag-api-5886665dd8-ltxlw                                Readiness probe failed: Get "http://10.244.1.9:7860/readyz": dial tcp 10.244.1.9:7860: connect: connection refused
+rail                 16m         Warning   Unhealthy                 pod/rail-rag-api-5886665dd8-7sl4d                                Startup probe failed: HTTP probe failed with statuscode: 503
+keda                 16m         Normal    Started                   pod/keda-operator-metrics-apiserver-67788c489c-g2ngr             Container started
+keda                 16m         Normal    Created                   pod/keda-operator-metrics-apiserver-67788c489c-g2ngr             Container created
+keda                 16m         Normal    Pulled                    pod/keda-operator-metrics-apiserver-67788c489c-g2ngr             Successfully pulled image "ghcr.io/kedacore/keda-metrics-apiserver:2.21.1" in 3.244s (7.319s including waiting). Image size: 69047094 bytes.
+monitoring           16m         Normal    Started                   pod/kps-kube-state-metrics-5ffdd589d6-bb6bt                      Container started
+keda                 16m         Normal    Pulled                    pod/keda-admission-webhooks-8f4f6bd68-rhkwb                      Successfully pulled image "ghcr.io/kedacore/keda-admission-webhooks:2.21.1" in 1.89s (9.126s including waiting). Image size: 29434834 bytes.
+keda                 16m         Normal    Created                   pod/keda-admission-webhooks-8f4f6bd68-rhkwb                      Container created
+keda                 16m         Normal    Started                   pod/keda-admission-webhooks-8f4f6bd68-rhkwb                      Container started
+monitoring           16m         Normal    Pulled                    pod/kps-kube-state-metrics-5ffdd589d6-bb6bt                      Successfully pulled image "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0" in 833ms (9.858s including waiting). Image size: 17271520 bytes.
+monitoring           16m         Normal    Created                   pod/kps-kube-state-metrics-5ffdd589d6-bb6bt                      Container created
+kube-system          16m         Normal    Pulled                    pod/metrics-server-787464487-q9b8n                               Successfully pulled image "registry.k8s.io/metrics-server/metrics-server:v0.9.0" in 984ms (10.796s including waiting). Image size: 20915021 bytes.
+kube-system          16m         Normal    Started                   pod/metrics-server-787464487-q9b8n                               Container started
+kube-system          16m         Normal    Created                   pod/metrics-server-787464487-q9b8n                               Container created
+monitoring           16m         Normal    Started                   pod/alertmanager-kps-alertmanager-0                              Container started
+monitoring           16m         Normal    Pulled                    pod/alertmanager-kps-alertmanager-0                              Successfully pulled image "quay.io/prometheus/alertmanager:v0.35.0" in 2.802s (12.869s including waiting). Image size: 40950743 bytes.
+monitoring           16m         Normal    Created                   pod/alertmanager-kps-alertmanager-0                              Container created
+monitoring           16m         Normal    Pulled                    pod/alertmanager-kps-alertmanager-0                              Container image "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2" already present on machine and can be accessed by the pod
+monitoring           16m         Normal    Created                   pod/alertmanager-kps-alertmanager-0                              Container created
+monitoring           16m         Normal    Started                   pod/alertmanager-kps-alertmanager-0                              Container started
+rail                 16m         Normal    Pulled                    pod/rail-rag-api-5886665dd8-7tjm2                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 16m         Normal    Scheduled                 pod/rail-rag-api-5886665dd8-7tjm2                                Successfully assigned rail/rail-rag-api-5886665dd8-7tjm2 to rail-k8s-worker2
+rail                 16m         Normal    SuccessfulCreate          replicaset/rail-rag-api-5886665dd8                               Created pod: rail-rag-api-5886665dd8-7tjm2
+rail                 16m         Normal    Killing                   pod/rail-rag-api-5886665dd8-n4nff                                Stopping container api
+rail                 16m         Normal    Created                   pod/rail-rag-api-5886665dd8-7tjm2                                Container created
+rail                 16m         Normal    Started                   pod/rail-rag-api-5886665dd8-7tjm2                                Container started
+keda                 16m         Normal    LeaderElection            lease/operator.keda.sh                                           keda-operator-79b5b67dd5-5zg6d_2060a2ed-5ef4-412b-b44c-13c1a1e5cda6 became leader
+rail                 12m         Normal    SuccessfulCreate          replicaset/rail-rag-api-5bddf4b894                               Created pod: rail-rag-api-5bddf4b894-jfdm2
+rail                 12m         Normal    ScalingReplicaSet         deployment/rail-rag-api                                          Scaled up replica set rail-rag-api-5bddf4b894 from 0 to 1
+rail                 12m         Normal    Scheduled                 pod/rail-rag-api-5bddf4b894-jfdm2                                Successfully assigned rail/rail-rag-api-5bddf4b894-jfdm2 to rail-k8s-worker
+rail                 12m         Normal    Pulled                    pod/rail-rag-api-5bddf4b894-jfdm2                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 12m         Normal    Created                   pod/rail-rag-api-5bddf4b894-jfdm2                                Container created
+rail                 12m         Normal    Started                   pod/rail-rag-api-5bddf4b894-jfdm2                                Container started
+rail                 12m         Normal    ScalingReplicaSet         deployment/rail-rag-api                                          Scaled down replica set rail-rag-api-5886665dd8 from 3 to 2
+rail                 12m         Normal    Started                   pod/rail-rag-api-5bddf4b894-rq2tv                                Container started
+rail                 12m         Normal    Created                   pod/rail-rag-api-5bddf4b894-rq2tv                                Container created
+rail                 12m         Normal    Pulled                    pod/rail-rag-api-5bddf4b894-rq2tv                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 12m         Normal    Scheduled                 pod/rail-rag-api-5bddf4b894-rq2tv                                Successfully assigned rail/rail-rag-api-5bddf4b894-rq2tv to rail-k8s-worker
+rail                 12m         Normal    SuccessfulCreate          replicaset/rail-rag-api-5bddf4b894                               Created pod: rail-rag-api-5bddf4b894-rq2tv
+rail                 12m         Normal    SuccessfulDelete          replicaset/rail-rag-api-5886665dd8                               Deleted pod: rail-rag-api-5886665dd8-7sl4d
+rail                 12m         Normal    ScalingReplicaSet         deployment/rail-rag-api                                          Scaled up replica set rail-rag-api-5bddf4b894 from 1 to 2
+rail                 12m         Normal    Killing                   pod/rail-rag-api-5886665dd8-7sl4d                                Stopping container api
+rail                 12m         Normal    Killing                   pod/rail-rag-api-5886665dd8-7tjm2                                Stopping container api
+rail                 12m         Normal    ScalingReplicaSet         deployment/rail-rag-api                                          Scaled down replica set rail-rag-api-5886665dd8 from 2 to 1
+rail                 12m         Normal    SuccessfulCreate          replicaset/rail-rag-api-5bddf4b894                               Created pod: rail-rag-api-5bddf4b894-7kdjb
+rail                 12m         Normal    ScalingReplicaSet         deployment/rail-rag-api                                          Scaled up replica set rail-rag-api-5bddf4b894 from 2 to 3
+rail                 12m         Normal    SuccessfulDelete          replicaset/rail-rag-api-5886665dd8                               Deleted pod: rail-rag-api-5886665dd8-7tjm2
+rail                 12m         Normal    Scheduled                 pod/rail-rag-api-5bddf4b894-7kdjb                                Successfully assigned rail/rail-rag-api-5bddf4b894-7kdjb to rail-k8s-worker2
+rail                 12m         Normal    Pulled                    pod/rail-rag-api-5bddf4b894-7kdjb                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 12m         Normal    Created                   pod/rail-rag-api-5bddf4b894-7kdjb                                Container created
+rail                 12m         Normal    Started                   pod/rail-rag-api-5bddf4b894-7kdjb                                Container started
+rail                 12m         Normal    SuccessfulDelete          replicaset/rail-rag-api-5886665dd8                               Deleted pod: rail-rag-api-5886665dd8-fh4dt
+rail                 12m         Normal    ScalingReplicaSet         deployment/rail-rag-api                                          Scaled down replica set rail-rag-api-5886665dd8 from 1 to 0
+rail                 12m         Normal    Killing                   pod/rail-rag-api-5886665dd8-fh4dt                                Stopping container api
+rail                 12m         Normal    Scheduled                 pod/k6-chaos-drain-r2                                            Successfully assigned rail/k6-chaos-drain-r2 to rail-k8s-worker2
+rail                 12m         Normal    Pulled                    pod/k6-chaos-drain-r2                                            Container image "grafana/k6:2.4.0" already present on machine and can be accessed by the pod
+rail                 12m         Normal    Created                   pod/k6-chaos-drain-r2                                            Container created
+rail                 12m         Normal    Started                   pod/k6-chaos-drain-r2                                            Container started
+rail                 10m         Normal    Killing                   pod/rail-rag-api-5bddf4b894-jfdm2                                Stopping container api
+rail                 10m         Normal    Scheduled                 pod/rail-rag-api-5bddf4b894-q7r7w                                Successfully assigned rail/rail-rag-api-5bddf4b894-q7r7w to rail-k8s-worker2
+rail                 10m         Normal    Pulled                    pod/rail-rag-api-5bddf4b894-q7r7w                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 10m         Normal    Created                   pod/rail-rag-api-5bddf4b894-q7r7w                                Container created
+rail                 10m         Normal    SuccessfulCreate          replicaset/rail-rag-api-5bddf4b894                               Created pod: rail-rag-api-5bddf4b894-q7r7w
+rail                 10m         Normal    Started                   pod/rail-rag-api-5bddf4b894-q7r7w                                Container started
+rail                 10m         Normal    SuccessfulCreate          replicaset/rail-rag-api-5bddf4b894                               Created pod: rail-rag-api-5bddf4b894-xx6pq
+rail                 10m         Normal    Killing                   pod/rail-rag-api-5bddf4b894-rq2tv                                Stopping container api
+rail                 10m         Normal    Scheduled                 pod/rail-rag-api-5bddf4b894-xx6pq                                Successfully assigned rail/rail-rag-api-5bddf4b894-xx6pq to rail-k8s-worker2
+rail                 10m         Normal    Pulled                    pod/rail-rag-api-5bddf4b894-xx6pq                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 10m         Normal    Created                   pod/rail-rag-api-5bddf4b894-xx6pq                                Container created
+rail                 10m         Normal    Started                   pod/rail-rag-api-5bddf4b894-xx6pq                                Container started
+rail                 6m33s       Normal    Scheduled                 pod/rail-rag-api-6cd555974d-mwl8m                                Successfully assigned rail/rail-rag-api-6cd555974d-mwl8m to rail-k8s-worker
+rail                 6m33s       Normal    SuccessfulCreate          replicaset/rail-rag-api-6cd555974d                               Created pod: rail-rag-api-6cd555974d-mwl8m
+rail                 6m33s       Normal    Started                   pod/rail-rag-api-6cd555974d-mwl8m                                Container started
+rail                 6m33s       Normal    Created                   pod/rail-rag-api-6cd555974d-mwl8m                                Container created
+rail                 6m33s       Normal    Pulled                    pod/rail-rag-api-6cd555974d-mwl8m                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 6m33s       Normal    ScalingReplicaSet         deployment/rail-rag-api                                          Scaled up replica set rail-rag-api-6cd555974d from 0 to 1
+rail                 6m28s       Normal    ScalingReplicaSet         deployment/rail-rag-api                                          Scaled down replica set rail-rag-api-5bddf4b894 from 3 to 2
+rail                 6m28s       Normal    ScalingReplicaSet         deployment/rail-rag-api                                          Scaled up replica set rail-rag-api-6cd555974d from 1 to 2
+rail                 6m28s       Normal    Killing                   pod/rail-rag-api-5bddf4b894-q7r7w                                Stopping container api
+rail                 6m28s       Normal    SuccessfulCreate          replicaset/rail-rag-api-6cd555974d                               Created pod: rail-rag-api-6cd555974d-58hpk
+rail                 6m28s       Normal    Scheduled                 pod/rail-rag-api-6cd555974d-58hpk                                Successfully assigned rail/rail-rag-api-6cd555974d-58hpk to rail-k8s-worker
+rail                 6m28s       Normal    SuccessfulDelete          replicaset/rail-rag-api-5bddf4b894                               Deleted pod: rail-rag-api-5bddf4b894-q7r7w
+rail                 6m27s       Normal    Pulled                    pod/rail-rag-api-6cd555974d-58hpk                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 6m27s       Normal    Created                   pod/rail-rag-api-6cd555974d-58hpk                                Container created
+rail                 6m27s       Normal    Started                   pod/rail-rag-api-6cd555974d-58hpk                                Container started
+rail                 6m22s       Normal    Killing                   pod/rail-rag-api-5bddf4b894-xx6pq                                Stopping container api
+rail                 6m22s       Normal    Scheduled                 pod/rail-rag-api-6cd555974d-2bztf                                Successfully assigned rail/rail-rag-api-6cd555974d-2bztf to rail-k8s-worker2
+rail                 6m22s       Normal    SuccessfulDelete          replicaset/rail-rag-api-5bddf4b894                               Deleted pod: rail-rag-api-5bddf4b894-xx6pq
+rail                 6m22s       Normal    SuccessfulCreate          replicaset/rail-rag-api-6cd555974d                               Created pod: rail-rag-api-6cd555974d-2bztf
+rail                 6m21s       Normal    Created                   pod/rail-rag-api-6cd555974d-2bztf                                Container created
+rail                 6m21s       Normal    Pulled                    pod/rail-rag-api-6cd555974d-2bztf                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 6m21s       Normal    Started                   pod/rail-rag-api-6cd555974d-2bztf                                Container started
+rail                 6m16s       Warning   Unhealthy                 pod/rail-rag-api-5bddf4b894-xx6pq                                Readiness probe failed: Get "http://10.244.2.27:7860/readyz": dial tcp 10.244.2.27:7860: connect: connection refused
+rail                 6m15s       Normal    SuccessfulDelete          replicaset/rail-rag-api-5bddf4b894                               Deleted pod: rail-rag-api-5bddf4b894-7kdjb
+rail                 6m15s       Normal    Killing                   pod/rail-rag-api-5bddf4b894-7kdjb                                Stopping container api
+rail                 6m8s        Normal    Pulled                    pod/k6-chaos-drain-r3                                            Container image "grafana/k6:2.4.0" already present on machine and can be accessed by the pod
+rail                 6m8s        Normal    Scheduled                 pod/k6-chaos-drain-r3                                            Successfully assigned rail/k6-chaos-drain-r3 to rail-k8s-worker2
+rail                 6m8s        Normal    Started                   pod/k6-chaos-drain-r3                                            Container started
+rail                 6m8s        Normal    Created                   pod/k6-chaos-drain-r3                                            Container created
+rail                 4m37s       Normal    Created                   pod/rail-rag-api-6cd555974d-gvjsk                                Container created
+rail                 4m37s       Normal    SuccessfulCreate          replicaset/rail-rag-api-6cd555974d                               Created pod: rail-rag-api-6cd555974d-gvjsk
+rail                 4m37s       Normal    Killing                   pod/rail-rag-api-6cd555974d-58hpk                                Stopping container api
+rail                 4m37s       Normal    Scheduled                 pod/rail-rag-api-6cd555974d-gvjsk                                Successfully assigned rail/rail-rag-api-6cd555974d-gvjsk to rail-k8s-worker2
+rail                 4m37s       Normal    Pulled                    pod/rail-rag-api-6cd555974d-gvjsk                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 4m37s       Normal    Started                   pod/rail-rag-api-6cd555974d-gvjsk                                Container started
+rail                 4m32s       Warning   Unhealthy                 pod/rail-rag-api-6cd555974d-58hpk                                Readiness probe failed: Get "http://10.244.1.14:7860/readyz": dial tcp 10.244.1.14:7860: connect: connection refused
+default              4m28s       Normal    NodeNotSchedulable        node/rail-k8s-worker                                             Node rail-k8s-worker status is now: NodeNotSchedulable
+rail                 4m27s       Normal    Killing                   pod/rail-rag-api-6cd555974d-mwl8m                                Stopping container api
+rail                 4m27s       Normal    SuccessfulCreate          replicaset/rail-rag-api-6cd555974d                               Created pod: rail-rag-api-6cd555974d-x6vvt
+rail                 4m27s       Normal    Scheduled                 pod/rail-rag-api-6cd555974d-x6vvt                                Successfully assigned rail/rail-rag-api-6cd555974d-x6vvt to rail-k8s-worker2
+rail                 4m26s       Normal    Pulled                    pod/rail-rag-api-6cd555974d-x6vvt                                Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 4m26s       Normal    Created                   pod/rail-rag-api-6cd555974d-x6vvt                                Container created
+rail                 4m26s       Normal    Started                   pod/rail-rag-api-6cd555974d-x6vvt                                Container started
+rail                 24s         Normal    Scheduled                 pod/rail-rag-api-686d5949-w9fpz                                  Successfully assigned rail/rail-rag-api-686d5949-w9fpz to rail-k8s-worker
+rail                 24s         Normal    SuccessfulCreate          replicaset/rail-rag-api-686d5949                                 Created pod: rail-rag-api-686d5949-w9fpz
+default              23s         Normal    NodeSchedulable           node/rail-k8s-worker                                             Node rail-k8s-worker status is now: NodeSchedulable
+rail                 23s         Normal    Pulled                    pod/rail-rag-api-686d5949-w9fpz                                  Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 23s         Normal    Started                   pod/rail-rag-api-686d5949-w9fpz                                  Container started
+rail                 23s         Normal    Created                   pod/rail-rag-api-686d5949-w9fpz                                  Container created
+rail                 18s         Normal    Pulled                    pod/rail-rag-api-686d5949-n25tk                                  Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 18s         Normal    SuccessfulDelete          replicaset/rail-rag-api-6cd555974d                               Deleted pod: rail-rag-api-6cd555974d-gvjsk
+rail                 18s         Normal    Killing                   pod/rail-rag-api-6cd555974d-gvjsk                                Stopping container api
+rail                 18s         Normal    Created                   pod/rail-rag-api-686d5949-n25tk                                  Container created
+rail                 18s         Normal    Started                   pod/rail-rag-api-686d5949-n25tk                                  Container started
+rail                 18s         Normal    Scheduled                 pod/rail-rag-api-686d5949-n25tk                                  Successfully assigned rail/rail-rag-api-686d5949-n25tk to rail-k8s-worker
+rail                 18s         Normal    SuccessfulCreate          replicaset/rail-rag-api-686d5949                                 Created pod: rail-rag-api-686d5949-n25tk
+rail                 12s         Normal    Created                   pod/rail-rag-api-686d5949-h75vv                                  Container created
+rail                 12s         Normal    Scheduled                 pod/rail-rag-api-686d5949-h75vv                                  Successfully assigned rail/rail-rag-api-686d5949-h75vv to rail-k8s-worker2
+rail                 12s         Normal    Started                   pod/rail-rag-api-686d5949-h75vv                                  Container started
+rail                 12s         Normal    SuccessfulCreate          replicaset/rail-rag-api-686d5949                                 Created pod: rail-rag-api-686d5949-h75vv
+rail                 12s         Normal    SuccessfulDelete          replicaset/rail-rag-api-6cd555974d                               Deleted pod: rail-rag-api-6cd555974d-x6vvt
+rail                 12s         Normal    Killing                   pod/rail-rag-api-6cd555974d-x6vvt                                Stopping container api
+rail                 12s         Normal    Pulled                    pod/rail-rag-api-686d5949-h75vv                                  Container image "rail-rag-k8s:dev" already present on machine and can be accessed by the pod
+rail                 6s          Normal    SuccessfulDelete          replicaset/rail-rag-api-6cd555974d                               Deleted pod: rail-rag-api-6cd555974d-2bztf
+rail                 6s          Normal    ScalingReplicaSet         deployment/rail-rag-api                                          (combined from similar events): Scaled down replica set rail-rag-api-6cd555974d from 1 to 0
+rail                 6s          Warning   Unhealthy                 pod/rail-rag-api-6cd555974d-x6vvt                                Readiness probe failed: Get "http://10.244.2.31:7860/readyz": dial tcp 10.244.2.31:7860: connect: connection refused
+rail                 6s          Normal    Killing                   pod/rail-rag-api-6cd555974d-2bztf                                Stopping container api

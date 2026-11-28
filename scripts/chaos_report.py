@@ -44,14 +44,17 @@ def span(times: list[float]) -> str:
     return f"{max(times) - min(times):.1f} s" if times else "-"
 
 
-def alerts(prom_path: str) -> str:
-    """Alerts that fired at any point in the run's window (prom_range.py's alert_* series)."""
+def alerts(prom_path: str, fault_at: str) -> str:
+    """Alerts firing at or after the fault (prom_range.py's alert_* series). Earlier samples are
+    left over from the deploy or the previous run, not caused by this fault."""
     if not os.path.exists(prom_path):
         return "not recorded"
     series = json.load(open(prom_path))["series"]
     if not any(k.startswith("alert_") for k in series):
         return "not recorded"
-    return ", ".join(k[len("alert_"):] for k, v in series.items() if k.startswith("alert_") and v) or "none"
+    t = datetime.datetime.fromisoformat(fault_at.replace("Z", "+00:00")).timestamp()
+    return ", ".join(k[len("alert_"):] for k, v in series.items()
+                     if k.startswith("alert_") and any(ts >= t for ts, _ in v)) or "none"
 
 
 def ready(c: dict) -> str:
@@ -80,7 +83,7 @@ def main() -> None:
               f"| {m['http_req_failed']['values'].get('passes', 0):.0f} "
               f"| {', '.join(f'{k} x{n}' for k, n in kinds.items()) or '-'} | {span(times)} "
               f"| {lat['p(95)'] / 1000:.2f} s | {lat['p(99)'] / 1000:.2f} s | {lat['max'] / 1000:.1f} s "
-              f"| {ready(c)} | {alerts(base + '.prom.json')} |")
+              f"| {ready(c)} | {alerts(base + '.prom.json', c['fault_at'])} |")
 
 
 if __name__ == "__main__":
