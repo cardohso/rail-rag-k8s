@@ -1,0 +1,317 @@
+{
+  "system": "http:POST http://127.0.0.1:18080/ask",
+  "records": [
+    {
+      "id": "q01",
+      "answer": "For electric multiple units (EMUs), the limit value for the A-weighted equivalent continuous sound pressure level LpAeq,T[unit] is 65 dB [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-noi:Annex §4.2.1#1",
+          "doc_id": "tsi-noi"
+        }
+      ],
+      "latency_s": 2.766,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q02",
+      "answer": "The pass-by noise limit for wagons (normalised to APL = 0,225) at a speed of 80 km/h is 83 [dB] [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-noi:Annex §4.2.3#1",
+          "doc_id": "tsi-noi"
+        }
+      ],
+      "latency_s": 2.299,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q03",
+      "answer": "The width of the walkway shall be at least 0.8 m [1]. The minimum vertical clearance above the walkway shall be 2.25 m [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-srt:Annex §4.2.1.6#1",
+          "doc_id": "tsi-srt"
+        }
+      ],
+      "latency_s": 2.024,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q04",
+      "answer": "An alternative electricity supply shall be available for an appropriate period of time after failure of the main supply, and the time required shall be consistent with the evacuation scenarios and reported in the Emergency Plan [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-srt:Annex §4.2.1.5.4#1",
+          "doc_id": "tsi-srt"
+        }
+      ],
+      "latency_s": 2.19,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q05",
+      "answer": "For Category A rolling stock, the maximum distance from the portals to an evacuation and rescue point and between evacuation and rescue points is 5 km [1]. For Category B rolling stock, the maximum distance is 20 km [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-srt:Annex §4.2.1.7#1",
+          "doc_id": "tsi-srt"
+        }
+      ],
+      "latency_s": 2.283,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q06",
+      "answer": "For a passenger unit with a length of more than 205 to 300 metres, there must be not less than 3 wheelchair spaces [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-prm:Annex §4.2.2.2#1",
+          "doc_id": "tsi-prm"
+        }
+      ],
+      "latency_s": 2.261,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q07",
+      "answer": "All exterior passenger doorways must have a minimum clear useable width of 800 mm when open [1]. On trains with a design speed lower than 250 km/h, wheelchair access doors offering a level access must have a minimum clear useable width of 1 000 mm when open [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-prm:Annex §4.2.2.3.2#1",
+          "doc_id": "tsi-prm"
+        }
+      ],
+      "latency_s": 2.432,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q08",
+      "answer": "The Energy TSI allows four traction power supply systems: AC 25 kV, 50 Hz; AC 15 kV, 16,7 Hz; DC 3 kV; and DC 1,5 kV [1]. For new lines with a speed greater than 250 km/h, the system shall be one of the AC systems listed as AC 25 kV, 50 Hz and AC 15 kV, 16,7 Hz [2][1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-ene:Annex §4.2.3#1",
+          "doc_id": "tsi-ene"
+        },
+        {
+          "passage_id": "tsi-ene:Annex §7.1.1#1",
+          "doc_id": "tsi-ene"
+        }
+      ],
+      "latency_s": 2.208,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q09",
+      "answer": "The Class A train protection system is ETCS (European Train Control System), while the Class A radio system is RMR (Railway Mobile Radio system) [1]. RMR comprises two radio class A systems, which are GSM-R and FRMCS (Future Railway Mobile Communication System), that may be implemented both at the same time or each of them independently [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-ccs:Annex I §2.2#1",
+          "doc_id": "tsi-ccs"
+        }
+      ],
+      "latency_s": 2.367,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q10",
+      "answer": "The rear end signal of a passenger train shall consist of 2 steady red lights at the same height above buffer on the transversal axis [1]. The rear end signal of a freight train shall consist of 2 reflective plates at the same height above buffer on the transversal axis, though any train equipped with 2 steady red lights is also considered to comply with this obligation [2].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-ope:Annex §4.2.2.1.3.1#1",
+          "doc_id": "tsi-ope"
+        },
+        {
+          "passage_id": "tsi-ope:Annex §4.2.2.1.3.2#1",
+          "doc_id": "tsi-ope"
+        }
+      ],
+      "latency_s": 2.148,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q11",
+      "answer": "In Portugal, freight trains with reflective plates as the rear-end signal must be accepted from 1 January 2025 on the specified rail freight corridors, while across the whole European Union rail network they must be accepted from 1 January 2026 [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-ope:Annex §Phasing out:#1",
+          "doc_id": "tsi-ope"
+        }
+      ],
+      "latency_s": 2.385,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q12",
+      "answer": "The Agency shall issue vehicle authorisations for placing on the market, or inform the applicant of its negative decision, within a predetermined, reasonable time, and in any case within four months of receipt of all relevant information [1][2]. Within one month of receipt of the applicant's request, the Agency shall also inform the applicant that the file is complete or ask for relevant supplementary information [2].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "iop-directive:Article 21#3",
+          "doc_id": "iop-directive"
+        },
+        {
+          "passage_id": "iop-directive:Article 21#5",
+          "doc_id": "iop-directive"
+        }
+      ],
+      "latency_s": 2.314,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q13",
+      "answer": "The Commission shall give its decision within four months of submission of the request supported by the complete file [1]. In the absence of such a decision, the request shall be deemed to have been accepted [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "iop-directive:Article 7#4",
+          "doc_id": "iop-directive"
+        }
+      ],
+      "latency_s": 2.128,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q14",
+      "answer": "Doors giving access from the escape walkway to the safe area shall have a minimum clear opening of 1,4 m wide and 2,0 m high [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-srt:Annex §4.2.1.5.2#1",
+          "doc_id": "tsi-srt"
+        }
+      ],
+      "latency_s": 2.167,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q15",
+      "answer": "A new vehicle authorisation for placing on the market is required for a renewed or upgraded vehicle if changes are made to the values of the parameters referred to in point (b) of paragraph 10 which are outside the range of acceptable parameters as defined in the TSIs, if the overall safety level of the vehicle concerned may be adversely affected by the works envisaged, or if it is required by the relevant TSIs [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "iop-directive:Article 21#11",
+          "doc_id": "iop-directive"
+        }
+      ],
+      "latency_s": 2.432,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q16",
+      "answer": "The language used for safety-related communication between train crew and staff authorising train movements is the operating language(s) used by the infrastructure manager on the route concerned [1].",
+      "refused": false,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [
+        {
+          "passage_id": "tsi-ope:Annex §4.2.1.5#1",
+          "doc_id": "tsi-ope"
+        }
+      ],
+      "latency_s": 2.206,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q17",
+      "answer": "I can't answer that from the indexed EU railway regulations. The question may be outside their scope, or the answer may be in a document that isn't indexed.",
+      "refused": true,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [],
+      "latency_s": 0.645,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q18",
+      "answer": "I can't answer that from the indexed EU railway regulations. The question may be outside their scope, or the answer may be in a document that isn't indexed.",
+      "refused": true,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [],
+      "latency_s": 2.552,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q19",
+      "answer": "I can't answer that from the indexed EU railway regulations. The question may be outside their scope, or the answer may be in a document that isn't indexed.",
+      "refused": true,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [],
+      "latency_s": 1.409,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "id": "q20",
+      "answer": "I can't answer that from the indexed EU railway regulations. The question may be outside their scope, or the answer may be in a document that isn't indexed.",
+      "refused": true,
+      "contexts": null,
+      "retrieved": null,
+      "citations": [],
+      "latency_s": 1.33,
+      "error": null,
+      "extra": {}
+    }
+  ]
+}
