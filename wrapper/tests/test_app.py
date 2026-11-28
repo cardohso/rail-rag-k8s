@@ -9,7 +9,7 @@ from rail_k8s.app import make_app
 from rail_k8s.build import build_pipeline
 from rail_k8s.config import WrapperSettings
 from rail_k8s.service import Service
-from rail_k8s.store import TimedStore
+from rail_k8s.store import BackendUnavailable, TimedStore
 
 FAST = WrapperSettings(generator_provider="fake", fake_latency_min_ms=0, fake_latency_max_ms=0)
 
@@ -129,3 +129,27 @@ def test_qdrant_failure_is_a_fast_503_and_counted(ready_client, passages):
     assert r.status_code == 503
     assert sample("rail_backend_errors_total", backend="qdrant") == before + 1
     assert ready_client.get("/readyz").status_code == 200  # readiness ignores Qdrant (D5)
+
+
+@pytest.mark.parametrize(
+    "name, labels",
+    [("rail_backend_errors_total", {"backend": "qdrant"}), ("rail_generator_calls_total", {"outcome": "error"})]
+    + [
+        ("rail_ask_outcomes_total", {"outcome": o})
+        for o in ("answered", "low_retrieval_score", "no_relevant_passages", "insufficient_context", "no_citations")
+    ],
+)
+def test_counters_exist_before_their_first_event(name, labels):
+    # A series born at 1 shows no increase to rate(), so its first event would never alert.
+    assert REGISTRY.get_sample_value(name, labels) is not None
+
+
+def test_qdrant_failure_logs_its_cause(caplog):
+    class Broken:
+        def search(self, vector, k=5, text=None):
+            raise TimeoutError("read timed out")
+
+    with caplog.at_level("WARNING", logger="rail_k8s.store"), pytest.raises(BackendUnavailable):
+        TimedStore(Broken()).search([0.0])
+    assert "TimeoutError: read timed out" in caplog.text
+

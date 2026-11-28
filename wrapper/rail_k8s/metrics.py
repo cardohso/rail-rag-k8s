@@ -39,5 +39,15 @@ RETRIEVAL_DURATION = Histogram(
 ASK_OUTCOMES = Counter("rail_ask_outcomes_total", "Answered or refused /ask requests, by reason.", ["outcome"])
 BACKEND_ERRORS = Counter("rail_backend_errors_total", "Failed calls to a backend.", ["backend"])
 
+# Create the series at 0 now. One that appears already at 1 shows no increase to rate(), so the
+# first error would reach neither the dashboard nor an alert.
+BACKEND_ERRORS.labels("qdrant")
+for _outcome in ("ok", "error"):
+    GENERATOR_CALLS.labels(_outcome)
+for _outcome in (
+    "answered", "low_retrieval_score", "no_relevant_passages", "insufficient_context", "no_citations",
+):
+    ASK_OUTCOMES.labels(_outcome)
+
 READY = Gauge("rail_ready", "1 when this pod finished startup and can serve.")
 STARTUP_SECONDS = Gauge("rail_startup_seconds", "Seconds from process start until ready.")

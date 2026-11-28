@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import logging
 import time
 
 from rail_rag.vectorstore import QdrantStore
 
 from rail_k8s.metrics import BACKEND_ERRORS, EMBED_DURATION, RETRIEVAL_DURATION
+
+log = logging.getLogger("rail_k8s.store")
 
 
 class BackendUnavailable(RuntimeError):
@@ -42,6 +45,7 @@ class TimedStore:
             return self.store.search(vector, k=k, text=text)
         except Exception as exc:
             BACKEND_ERRORS.labels("qdrant").inc()
+            log.warning("qdrant search failed: %s: %s", type(exc).__name__, exc)
             raise BackendUnavailable(f"qdrant search failed: {type(exc).__name__}") from exc
         finally:
             RETRIEVAL_DURATION.observe(time.perf_counter() - start)
