@@ -436,7 +436,7 @@
         "overrides": []
       },
       "options": {},
-      "description": "What autoscaling watches (step 6)."
+      "description": "What autoscaling watches."
     },
     {
       "id": 10,

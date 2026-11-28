@@ -4,7 +4,15 @@ SHELL := /usr/bin/env bash
 help: ## List targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
 
-up: ## Create the kind cluster and install everything
+all: ## One-command setup: cluster, image, monitoring, autoscaling, app, smoke test
+	$(MAKE) up
+	$(MAKE) image
+	$(MAKE) monitoring
+	$(MAKE) autoscaling
+	$(MAKE) deploy
+	$(MAKE) smoke-test
+
+up: ## Create the kind cluster
 	scripts/up.sh
 
 down: ## Delete the cluster
@@ -19,8 +27,12 @@ image: ## Build the api image (runs its tests) and load it into kind
 monitoring: ## Install Prometheus, Alertmanager and Grafana
 	scripts/install-monitoring.sh
 
-deploy: ## Install or upgrade the rail-rag release with the dev values
-	helm upgrade --install rail-rag charts/rail-rag -n rail --create-namespace -f charts/rail-rag/values-dev.yaml
+autoscaling: ## Install metrics-server and KEDA
+	scripts/install-autoscaling.sh
+
+deploy: ## Install or upgrade the release with the dev values; waits until the api is ready
+	helm upgrade --install rail-rag charts/rail-rag --kube-context kind-rail-k8s -n rail --create-namespace -f charts/rail-rag/values-dev.yaml
+	kubectl --context kind-rail-k8s -n rail rollout status deploy/rail-rag-api --timeout=20m
 
 baseline: ## Measure the memory of the empty cluster
 	scripts/measure-baseline.sh
@@ -52,4 +64,4 @@ quality-gate: ## goldpass with the real generator (needs your own Secret; uses y
 secrets: ## Secret scan of the working tree and git history
 	gitleaks detect --source . --no-banner --redact
 
-.PHONY: help up down status image monitoring deploy alert-test baseline machine lint chart-validate netpol-test smoke-test quality-gate secrets
+.PHONY: help all autoscaling up down status image monitoring deploy alert-test baseline machine lint chart-validate netpol-test smoke-test quality-gate secrets
