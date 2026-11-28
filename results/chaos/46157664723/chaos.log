@@ -1,0 +1,78 @@
+run: chaos-qdrant-r1  stages: [{"duration": "30s", "target": 16}, {"duration": "300s", "target": 16}, {"duration": "10s", "target": 0}]
+requests: 2747  failed: 0.95%  answered: 2721  refused: 0
+latency ms: med=1817  p(95)=2218  p(99)=2356  max=2946
+  peak replicas_desired: 3.00
+  peak replicas_ready: 3.00
+  peak in_flight_per_pod_avg: 8.67
+  peak rps: 8.89
+  peak api_cpu_cores_per_pod_avg: 0.10
+  peak api_cpu_cores_total: 0.29
+  peak k6_cpu_cores: 0.01
+  peak grafana_cpu_cores: nan
+  peak node_cpu_busy_cores: 11.55
+  desired replicas over time: +0s->3
+run: chaos-qdrant-r2  stages: [{"duration": "30s", "target": 16}, {"duration": "300s", "target": 16}, {"duration": "10s", "target": 0}]
+requests: 2727  failed: 0.95%  answered: 2701  refused: 0
+latency ms: med=1885  p(95)=2218  p(99)=2356  max=3274
+  peak replicas_desired: 3.00
+  peak replicas_ready: 3.00
+  peak in_flight_per_pod_avg: 6.67
+  peak rps: 8.82
+  peak api_cpu_cores_per_pod_avg: 0.10
+  peak api_cpu_cores_total: 0.29
+  peak k6_cpu_cores: 0.01
+  peak grafana_cpu_cores: nan
+  peak node_cpu_busy_cores: 1.65
+  desired replicas over time: +0s->3
+run: chaos-qdrant-r3  stages: [{"duration": "30s", "target": 16}, {"duration": "300s", "target": 16}, {"duration": "10s", "target": 0}]
+requests: 2732  failed: 0.73%  answered: 2712  refused: 0
+latency ms: med=1885  p(95)=2218  p(99)=2350  max=3273
+  peak replicas_desired: 3.00
+  peak replicas_ready: 3.00
+  peak in_flight_per_pod_avg: 8.00
+  peak rps: 8.89
+  peak api_cpu_cores_per_pod_avg: 0.09
+  peak api_cpu_cores_total: 0.28
+  peak k6_cpu_cores: 0.01
+  peak grafana_cpu_cores: nan
+  peak node_cpu_busy_cores: 1.65
+  desired replicas over time: +0s->3
+run: chaos-drain-r1  stages: [{"duration": "30s", "target": 16}, {"duration": "300s", "target": 16}, {"duration": "10s", "target": 0}]
+requests: 2746  failed: 0.00%  answered: 2746  refused: 0
+latency ms: med=1885  p(95)=2218  p(99)=2257  max=2707
+  peak replicas_desired: 3.00
+  peak replicas_ready: 3.00
+  peak in_flight_per_pod_avg: 8.00
+  peak rps: 8.87
+  peak api_cpu_cores_per_pod_avg: 0.11
+  peak api_cpu_cores_total: 0.34
+  peak k6_cpu_cores: 0.01
+  peak grafana_cpu_cores: nan
+  peak node_cpu_busy_cores: 3.34
+  desired replicas over time: +0s->3
+run: chaos-drain-r2  stages: [{"duration": "30s", "target": 16}, {"duration": "300s", "target": 16}, {"duration": "10s", "target": 0}]
+requests: 2744  failed: 0.00%  answered: 2744  refused: 0
+latency ms: med=1885  p(95)=2218  p(99)=2247  max=2940
+  peak replicas_desired: 3.00
+  peak replicas_ready: 3.00
+  peak in_flight_per_pod_avg: 7.67
+  peak rps: 8.76
+  peak api_cpu_cores_per_pod_avg: 0.12
+  peak api_cpu_cores_total: 0.36
+  peak k6_cpu_cores: 0.01
+  peak grafana_cpu_cores: nan
+  peak node_cpu_busy_cores: 2.19
+  desired replicas over time: +0s->3
+run: chaos-drain-r3  stages: [{"duration": "30s", "target": 16}, {"duration": "300s", "target": 16}, {"duration": "10s", "target": 0}]
+requests: 2737  failed: 0.00%  answered: 2737  refused: 0
+latency ms: med=1885  p(95)=2218  p(99)=2261  max=3826
+  peak replicas_desired: 3.00
+  peak replicas_ready: 3.00
+  peak in_flight_per_pod_avg: 8.33
+  peak rps: 8.82
+  peak api_cpu_cores_per_pod_avg: 0.12
+  peak api_cpu_cores_total: 0.42
+  peak k6_cpu_cores: 0.01
+  peak grafana_cpu_cores: nan
+  peak node_cpu_busy_cores: 2.22
+  desired replicas over time: +0s->3

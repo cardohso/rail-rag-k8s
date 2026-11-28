@@ -1,7 +1,8 @@
 # Design decisions
 
-Draft written at step 2. Each decision says what was chosen, why, and what it costs. Numbers marked
-*to measure* are filled in by the step that measures them; none is a claim yet.
+Each decision says what was chosen, why, and what it costs. Decisions are in the order they were
+made, and a later one that replaces an earlier one says so. What is measured and what is not is
+summarised in the [README](../README.md).
 
 ## D1. kind, 1 control plane + 2 workers
 
@@ -14,7 +15,7 @@ compete for the same 8 cores. Every result records this.
 **Measured** (`make baseline`, [results/baseline-empty-cluster.json](../results/baseline-empty-cluster.json)):
 the empty 3-node cluster uses 929 MiB (control plane 653, workers 128 and 148) of the 7,934 MiB
 Docker VM, 12%. My step-1 estimate for the control plane and workers was ~1.2 GB, so it was
-conservative. The rest of the stack (Prometheus, KEDA, Qdrant, up to 5 api pods) is still to measure.
+conservative. The rest of the stack is in D16.
 
 ## D2. Build our own image from `rail-regulation-rag` pinned to a commit
 
@@ -61,15 +62,16 @@ harmless warning remains: it cannot write its `.qdrant-initialized` marker.
 
 **Why readiness skips Qdrant:** Qdrant is shared by every api pod. If readiness checked it, one
 Qdrant blip would remove all pods from the Service at once; callers would get connection errors
-instead of a clear 503, and the HPA would flap. Qdrant down returns a fast 503 and a `QdrantDown`
-alert fires. **Liveness stays minimal** so a slow dependency never causes a restart loop.
+instead of a clear 503, and the HPA would flap. Qdrant down returns a fast 503; `RailQdrantDown`
+fires for an outage over a minute, and `RailQdrantErrors` caught the short ones (D18). **Liveness stays minimal** so a slow dependency never causes a restart loop.
 
 ## D6. No separate embedding service
 
 **Chosen:** embeddings stay in the api process.
 **Why:** a bge-small query embedding should take milliseconds next to seconds for the generator;
 splitting adds a network hop and another Deployment to tune.
-**Revisit if:** step 4 measures embeddings above 30% of api CPU.
+**Revisit if:** embeddings take more than 30% of api CPU. Their share of CPU has not been
+measured; `rail_embed_query_duration_seconds` records only their duration.
 
 ## D7. Autoscaling: KEDA on requests in flight per pod
 
@@ -122,13 +124,12 @@ one. On deletion the `preStop` sleep (the native `sleep` action, Kubernetes 1.30
 needs no shell) keeps the pod serving while endpoint removal propagates, then SIGTERM lets uvicorn
 drain. A PodDisruptionBudget (`maxUnavailable: 1`) limits voluntary evictions such as a node drain.
 Pods spread across nodes with a soft constraint (`ScheduleAnyway`), so a single node never stops
-scheduling. **Claimed only after step 7 measures it**; step 3 sets the mechanism, not the result.
+scheduling. This sets the mechanism; the measured result is in D18.
 
-## D13. Provisional resources, and test scaffolding
+## D13. Test scaffolding, and the Qdrant image
 
-Resource requests and limits in `values.yaml` are marked PROVISIONAL and are replaced by measured
-values in step 4. `tests/stub-api/` is a throwaway server with the same probe paths, used only to
-exercise the chart before the real image existed; removed in step 4.
+Before the real image existed, the chart was exercised with a throwaway stub server with the same
+probe paths; it has been removed. Resource values come from D15 and D17.
 Qdrant is pulled by the nodes from Docker Hub rather than `kind load`-ed: `kind load` fails on the
 multi-arch Qdrant image under Docker Desktop's image store ("content digest not found").
 
@@ -168,7 +169,7 @@ api rejected as an integer. The stub never read that variable. Numeric values no
 
 **Measured api resources (step 4).** One api pod, fake generator, 4 concurrent clients through
 `kubectl port-forward`, cgroup counters read inside the pod. Machine: Apple M1 Pro, Docker VM
-8 CPUs and 7.7 GiB. Single run, a first estimate: the step-7 load tests repeat it 3 times.
+8 CPUs and 7.7 GiB. Single run, a first estimate; its CPU figure was later replaced by D17's.
 
 | | value |
 |---|---|
@@ -178,14 +179,15 @@ api rejected as an integer. The stub never read that variable. Numeric values no
 | index Job peak (embedding at batch 8) | 667 MiB |
 
 At 0.24 CPU-s per request one CPU serves about 4 requests per second, so CPU, not the generator
-wait, is what limits a pod. That matters for D7: the CPU trigger will fire before in-flight does
-at high rate. `values.yaml` now has requests 250m / 320Mi and a 512Mi memory limit for the api.
+wait, is what limits a pod, and I expected the CPU trigger to fire before in-flight. D17 shows
+both were wrong: the 0.24 came from contention on the laptop, and in-flight scales first. The
+512Mi memory limit stands; D17 changed the CPU settings.
 
 ## D16. Monitoring: kube-prometheus-stack, scoped to this cluster
 
 **Chosen:** kube-prometheus-stack 93.10.0 in the `monitoring` namespace
 (`observability/kube-prometheus-stack-values.yaml`, `scripts/install-monitoring.sh`). The chart
-adds a `ServiceMonitor` (scrape `/metrics`), a `PrometheusRule` with 7 alerts and a dashboard
+adds a `ServiceMonitor` (scrape `/metrics`), a `PrometheusRule` with 8 alerts and a dashboard
 ConfigMap that Grafana's sidecar loads; all three are off by default and on in `values-dev.yaml`,
 because they need the stack's CRDs.
 **Why this stack:** it is what teams actually run, and the CRDs make the scrape config and alerts
@@ -195,9 +197,16 @@ retention, no persistent volume (metrics are disposable; results are saved by sc
 memory limits on every component, Grafana's stock dashboards off.
 **Alerts and what they watch:** `RailApiDown`, `RailApiScrapeDown`, `RailApiHighErrorRate` (5xx
 share of `/ask` over 5 min, with a minimum-traffic guard), `RailApiHighLatency` (p95 above 4 s),
-`RailPodRestarting`, `RailQdrantDown`, `RailQdrantErrors`. Thresholds are chart values. The 4 s p95
+`RailApiAtMaxReplicas`, `RailPodRestarting`, `RailQdrantDown`, `RailQdrantErrors`; each is explained
+in [RUNBOOK.md](RUNBOOK.md). Some thresholds are chart values. The 4 s p95
 sits above the fake generator's ceiling of about 2.7 s, so it fires on saturation, not normal
-operation; step 7 checks that against real runs.
+operation. It has not been seen to fire.
+**Counters that alerts read start at 0.** A labelled counter has no series until its first
+increment, so `rate()` cannot see the first error. A local run showed it: one failed search
+appeared on neither the error panel nor `RailQdrantErrors`. The Qdrant, generator and
+answer-outcome series are now created at startup (unit-tested, not rechecked on a live alert).
+**Refusals by reason:** `rail_ask_outcomes_total{outcome}` counts answers and upstream's four
+refusal reasons, a fixed set, so the label cannot grow.
 **Alerts are not sent anywhere.** Alertmanager runs and shows them, but no receiver (email, chat)
 is configured: that needs credentials, and nothing in this repo should hold any.
 **Probes and `/metrics` are not counted as load** (see D14), so scraping never moves the
@@ -217,7 +226,8 @@ and 7.7 GiB; one reading each, in [results/](../results/)):
 | plus kube-prometheus-stack | 4,519 MiB (57% of the VM) |
 
 The stack costs about 1.7 GiB, which leaves about 3.4 GiB for scaling the api (each pod about
-250 MiB) and for page cache. The load generator runs on the host, outside the VM.
+250 MiB) and for page cache. These readings predate autoscaling (D17), which adds
+metrics-server and KEDA; the load generator now runs inside the cluster.
 
 **Outage test** (`tests/alert-qdrant-test.sh`, `make alert-test`). With Qdrant scaled to 0:
 `/ask` answers 503 in 4 s, both api pods stay Ready, and `RailQdrantDown` fires after 62 s (the
@@ -274,8 +284,11 @@ request costs 0.033 CPU-s at every load level.
 
 - *One pod saturates near 14.5 requests/s.* Throughput grows linearly to 32 users (14.1-14.5
   req/s, p95 2.9 s), then stays flat at 48 (14.2-14.7 req/s) while p95 rises to 4.9 s. At that
-  point the pod is at its CPU limit (0.47 of 0.5) and at the 32 generator calls it can run at once
-  (`DeadlineLLM`'s pool); this test cannot say which binds first, since both arrive together.
+  point the pod is at its CPU limit (0.46-0.48 of 0.5). An earlier draft also blamed the 32-call
+  pool, but that is `DeadlineLLM`'s and wraps only the real generator, not the fake one; at 48 users
+  41-46 requests were in flight in one pod. CPU is the likely limit, but anyio's thread pool for
+  the synchronous `/ask` (40 threads by default) could bind at the same point; this test does not
+  separate them.
 - *A 40-user burst:* the CPU HPA scales to 2 pods, 36-56 s after the burst starts, and stops
   there, because two pods sit at 68% of their request, just under the 70% target. KEDA scales on
   in-flight requests first (22-42 s to 2 pods) and on to 4. Neither failed a request. Over the
@@ -283,7 +296,7 @@ request costs 0.033 CPU-s at every load level.
   unloaded p95 (2.22 s), with the HPA the extra is the minute one pod carries the burst alone.
   After the burst, the HPA is back to 1 pod in about 2 minutes and KEDA in about 4 (the 120 s
   window, then one pod a minute).
-- *Targets:* 10 in flight per pod, about a third of where one pod saturates, and CPU 70% as the
+- *Targets:* 10 in flight per pod, about a third of the 30-32 in flight where one pod saturates, and CPU 70% as the
   second trigger. CPU alone works but reacts later and less, because a pod waiting on the
   generator uses little CPU per request in flight.
 - *Two caveats.* Prometheus's p95 (2.8 s unloaded) is higher than k6's (2.2 s) because it
@@ -291,6 +304,10 @@ request costs 0.033 CPU-s at every load level.
   of 4,145 failed in capacity run 3 with no 5xx recorded by the api, so it never got an HTTP
   answer; k6 now logs each failure (`ASK_FAIL` lines in `<run>.k6.log`) so the next one has a
   cause.
+- *A second KEDA series* (run 46157664427, `results/bench-46157664427.md`): 0 failures, p95
+  2.24-2.26 s, p99 and max a little higher (2.53-3.07 s and 4.8-7.1 s).
+  `RailApiAtMaxReplicas` fired in 3 of 3 runs. The bench values lower its wait from 5 minutes to
+  1, because KEDA holds 4 pods for only about 3 minutes of the burst.
 
 **Helm 4 and `kubectl scale` conflict:** Helm 4 applies manifests server-side, so after a
 `kubectl scale` it refuses to upgrade the replica count it no longer owns. Scripts set replicas
@@ -310,6 +327,8 @@ drained node is the other worker because Qdrant's volume is bound to its node. R
 | graceful pod delete | 0, 0, 0 | 2.22 s | 7-8 s |
 | rolling restart (maxSurge 1, maxUnavailable 0) | 0, 0, 0 | 2.22 s | 26 s |
 | node drain | 0, 0, 0 | 2.22 s | not recorded (below) |
+| node drain, second series | 0, 0, 0 | 2.22 s | 20-27 s |
+| delete the Qdrant pod | 26, 26, 20 | 2.22 s | 6 s |
 | SIGKILL of one api container | 7, 13, 12 | 2.22 s | 11, 22, 30 s |
 
 **Graceful removal loses nothing.** The preStop sleep (5 s) keeps a pod serving while it leaves
@@ -319,19 +338,26 @@ disruption budget") until the first pod's replacement was ready, so at most one 
 missing. p95 is the same as without a fault in every run.
 
 **A crash loses the requests in flight, and that is a limit, not a bug.** Of the 7-13 failures
-per run, 6-9 are `EOF`: requests that pod had been answering for 50-2,018 ms, which no server can
-complete after SIGKILL. The other 1-6 are `connection refused`: new connections that reached the
-pod in the moment between the kill and its removal from the Service; the last came 0.55 s after
-the kill. After that the two other pods carry the load at the same p95. That is 0.25-0.47% of a
+per run, 6-8 are `EOF`: requests that pod had been answering for 50-2,018 ms, which no server can
+complete after SIGKILL. The others are `connection refused` (1-6 per run) and, once, a
+`connection reset`: connections that reached the pod in the moment between the kill and its removal from the Service; the last came 0.55 s after
+the kill. After that the two other pods carry the load at the same p95. That is 0.26-0.47% of a
 run's requests, all within one second. Kubernetes cannot hide it; the fix belongs in the client:
-`/ask` only reads, so retrying once on a connection error is safe (README limitations, step 9). Recovery
+`/ask` only reads, so retrying once on a connection error is safe (not implemented or tested). Recovery
 grows 11, 22, 30 s because the same container was killed three times in 11 minutes and the kubelet
 doubles its restart delay each time (crash backoff), which is the intended behaviour.
 
 **Measurement fix:** `kubectl drain` returns only after its evictions finish, so in this run the
 script's recovery timer started when the pods were already back and read 0 s. `chaos.sh` now
-times every fault from the moment it is applied (`fault_to_ready_s`); the drain figure comes with
-the next run. For the other faults, the table adds the script's fixed 3 s pause to the old timer.
+times every fault from the moment it is applied (`fault_to_ready_s`); the second series
+(run 46157664723, `results/chaos-46157664723.md`) recorded the drain figure. For the other faults, the table adds the script's fixed 3 s pause to the old timer.
+
+**Deleting Qdrant loses requests, as a single replica must.** In the second series every search
+failed with a 503 until the pod was back (failures spanned 3.2-4.7 s, 0.73-0.95% of a run). The api
+pods stayed Ready, as D5 intends. `RailQdrantErrors` fired in all 3 runs; `RailQdrantDown` did
+not, because the outage is shorter than its 1-minute wait. Removing this loss needs a replicated
+Qdrant, which three containers on one host would not make meaningfully available. The report
+counts only alerts firing after the fault; earlier ones came from the deploy or the previous run.
 
 ## D19. CI on kind, and the quality gate (step 8)
 

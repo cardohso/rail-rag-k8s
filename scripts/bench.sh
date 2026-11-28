@@ -19,8 +19,8 @@ mkdir -p "$(dirname "$LOG")"
 
 # 75 s holds, so each plateau outlasts the 1-minute rate windows.
 CAPACITY_STAGES='[{"duration":"15s","target":1},{"duration":"75s","target":1},{"duration":"10s","target":2},{"duration":"75s","target":2},{"duration":"10s","target":4},{"duration":"75s","target":4},{"duration":"10s","target":6},{"duration":"75s","target":6},{"duration":"10s","target":8},{"duration":"75s","target":8},{"duration":"10s","target":16},{"duration":"75s","target":16},{"duration":"10s","target":32},{"duration":"75s","target":32},{"duration":"10s","target":48},{"duration":"75s","target":48},{"duration":"10s","target":0}]'
-# One pod runs at most 32 generator calls at once (DeadlineLLM's pool), so the burst of 40 VUs
-# queues on one pod and does not on four. Low, a 4-minute burst, then low for long enough to watch the scale-down (120 s window + 60 s/pod).
+# One pod of 0.5 CPU saturates at about 30 in flight (D17), so the burst of 40 VUs queues on one
+# pod and does not on four. Low, a 4-minute burst, then low for long enough to watch the scale-down (120 s window + 60 s/pod).
 SCALE_STAGES='[{"duration":"30s","target":2},{"duration":"90s","target":2},{"duration":"30s","target":40},{"duration":"240s","target":40},{"duration":"30s","target":2},{"duration":"330s","target":2},{"duration":"10s","target":0}]'
 
 deploy() { # deploy <helm --set args...>; replicas through Helm only (kubectl scale conflicts with SSA)

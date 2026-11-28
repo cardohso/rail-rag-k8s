@@ -1,0 +1,8 @@
+{
+  "scenario": "drain",
+  "fault_at": "2026-11-28T16:17:43Z",
+  "target_pod": "",
+  "node": "rail-k8s-worker",
+  "recovered_s": 0,
+  "fault_to_ready_s": 21
+}

@@ -1,0 +1,13 @@
+run: chaos-qdrant-r3  stages: [{"duration": "30s", "target": 16}, {"duration": "300s", "target": 16}, {"duration": "10s", "target": 0}]
+requests: 2732  failed: 0.73%  answered: 2712  refused: 0
+latency ms: med=1885  p(95)=2218  p(99)=2350  max=3273
+  peak replicas_desired: 3.00
+  peak replicas_ready: 3.00
+  peak in_flight_per_pod_avg: 8.00
+  peak rps: 8.89
+  peak api_cpu_cores_per_pod_avg: 0.09
+  peak api_cpu_cores_total: 0.28
+  peak k6_cpu_cores: 0.01
+  peak grafana_cpu_cores: nan
+  peak node_cpu_busy_cores: 1.65
+  desired replicas over time: +0s->3
