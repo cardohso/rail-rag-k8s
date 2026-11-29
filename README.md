@@ -160,20 +160,29 @@ results above. The run also showed that the first error was invisible to Prometh
 fixed: in a later check on a fresh deploy, a single failed search fired `RailQdrantErrors`
 ([`tests/alert-first-error-test.sh`](tests/alert-first-error-test.sh), one run, laptop).
 
-There are 8 alerts; what each means and what to do is in [docs/RUNBOOK.md](docs/RUNBOOK.md). Only
-three have been made to fire on purpose:
+There are 8 alerts; what each means and what to do is in [docs/RUNBOOK.md](docs/RUNBOOK.md). Each
+has been made to fire by causing a fault on purpose:
 
-| alert | evidence |
+| alert | fault and result |
 |---|---|
+| `RailApiDown` | api scaled to 0 pods: fired after 82 s, cleared ¹ |
+| `RailApiScrapeDown` | NetworkPolicy blocking Prometheus: fired after 137 s, cleared ¹ |
+| `RailApiHighErrorRate` | Qdrant at 0 replicas under light load: fired after 335 s, cleared ¹ |
+| `RailApiHighLatency` | fake generator slowed to 2 s per call: fired after 379 s, cleared ¹ |
+| `RailPodRestarting` | one api container killed three times: fired 136 s after the first kill ¹ |
 | `RailQdrantErrors` | fired in 3 of 3 Qdrant deletion runs |
 | `RailApiAtMaxReplicas` | fired in 3 of 3 KEDA bursts, with the wait lowered from 5 min to 1 min |
-| `RailQdrantDown` | fired after 62 s with Qdrant scaled to 0 (`make alert-test`, laptop). A later rerun stopped before reaching this check (below) |
+| `RailQdrantDown` | Qdrant at 0 replicas (`make alert-test`): fired after 62 s, and after 65, 58 and 52 s in [later reruns](results/local/alert-qdrant-reruns-2026-11-29.txt) |
 
-The other five have not been tested.
+¹ [`tests/alert-rules-test.sh`](tests/alert-rules-test.sh), [one run each on the laptop](results/local/alert-tests-1795961111.txt), with
+the chart's own thresholds. The times include each rule's waiting period. Clearing was not checked
+for `RailPodRestarting`, whose 15-minute window outlasts the test. "Fired" means firing in
+Prometheus; no notification is delivered anywhere.
 
-**An open failure:** a later run of `make alert-test` on the laptop got no answer from `/ask` within
-10 s just after Qdrant was scaled to 0, where the test expects a 503 within 5 s. The cause is not
-known: it has not been reproduced, and the logs went with the cluster.
+**One failure did not reproduce:** one run of `make alert-test` got no answer from `/ask` within
+10 s just after Qdrant was scaled to 0, where the test expects a 503 within 5 s. Three
+[later runs](results/local/alert-qdrant-reruns-2026-11-29.txt) passed, one of them in the same order (right after the first-error test), each with
+a 503 in 3 s. The cause is not known: the logs of the failed run were lost with its cluster.
 
 ### Does Kubernetes change the answers?
 
@@ -228,8 +237,8 @@ back.
 - **Qdrant is a single point of failure.** One replica, with a volume tied to one node, so
   draining that node would leave it Pending. The drain test drains the other worker.
 - **A crash loses requests in flight**, as measured above.
-- **Alerts are not delivered.** Alertmanager has no receiver, and five of the eight alerts are
-  untested.
+- **Alerts are not delivered.** Alertmanager has no receiver. Most alert tests are single runs with a
+  staged fault, so they show that each rule can fire, not how reliably or quickly it will.
 - **Memory footprint is from single readings** on the laptop, made before autoscaling was added:
   empty cluster 929 MiB, with the app 2,790 MiB, with monitoring 4,519 MiB
   (`scripts/measure-baseline.sh`, files `results/baseline-*.json`).

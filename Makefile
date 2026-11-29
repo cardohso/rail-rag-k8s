@@ -55,6 +55,9 @@ netpol-test: ## Prove the NetworkPolicies are enforced (needs a running release)
 alert-test: ## Take Qdrant down and check the 503, the Ready pods and the alert (about 5 min)
 	tests/alert-qdrant-test.sh
 
+alert-rules-test: ## Make five alerts fire by staging their faults (needs make all; about 30 min)
+	tests/alert-rules-test.sh
+
 smoke-test: ## Probes, one question and the metrics (needs a release with the fake generator)
 	tests/smoke-test.sh
 
@@ -64,4 +67,4 @@ quality-gate: ## goldpass with the real generator (needs your own Secret; uses y
 secrets: ## Secret scan of the working tree and git history
 	gitleaks detect --source . --no-banner --redact
 
-.PHONY: help all autoscaling up down status image monitoring deploy alert-test baseline machine lint chart-validate netpol-test smoke-test quality-gate secrets
+.PHONY: help all autoscaling up down status image monitoring deploy alert-test alert-rules-test baseline machine lint chart-validate netpol-test smoke-test quality-gate secrets

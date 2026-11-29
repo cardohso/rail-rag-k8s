@@ -1,0 +1,61 @@
+# Reruns of tests/alert-qdrant-test.sh, 2026-11-29: console output, colour codes removed.
+# Machine: Apple M1 Pro, 8 cores, 16 GiB, kindest/node:v1.36.4
+
+## run 1 (13:51Z)
+  PASS  baseline: /ask returns 200
+  PASS  baseline: no RailQdrantDown alert
+==> scaling Qdrant to 0
+  PASS  Qdrant down: /ask answers 503 (got 503)
+  PASS  Qdrant down: the 503 came back within 5 s (took 3 s)
+  PASS  Qdrant down: api pods still Ready (2)
+==> waiting for RailQdrantDown to fire (rule has for: 1m)
+  PASS  RailQdrantDown fires
+==> alert took 65 s to fire
+==> restoring Qdrant
+  PASS  Qdrant back: /ask returns 200
+  PASS  Qdrant back: alert clears
+==> alert test passed
+
+## run 2 (13:53Z)
+  PASS  baseline: /ask returns 200
+  PASS  baseline: no RailQdrantDown alert
+==> scaling Qdrant to 0
+  PASS  Qdrant down: /ask answers 503 (got 503)
+  PASS  Qdrant down: the 503 came back within 5 s (took 3 s)
+  PASS  Qdrant down: api pods still Ready (2)
+==> waiting for RailQdrantDown to fire (rule has for: 1m)
+  PASS  RailQdrantDown fires
+==> alert took 58 s to fire
+==> restoring Qdrant
+  PASS  Qdrant back: /ask returns 200
+  PASS  Qdrant back: alert clears
+==> alert test passed
+
+## run 3, right after tests/alert-first-error-test.sh, the order in which it first failed
+== first-error 2026-11-29T14:00:19Z
+==> Prometheus sees the counter at 0
+==> taking Qdrant down for one question
+==> exactly 1 Qdrant error counted; waiting for RailQdrantErrors (rule has for: 2m)
+==> PASS: RailQdrantErrors fired 137 s after the single error (total errors: 1)
+first-error exit=0
+== alert-test 2026-11-29T14:03:15Z
+  PASS  baseline: /ask returns 200
+  PASS  baseline: no RailQdrantDown alert
+==> scaling Qdrant to 0
+  PASS  Qdrant down: /ask answers 503 (got 503)
+  PASS  Qdrant down: the 503 came back within 5 s (took 3 s)
+  PASS  Qdrant down: api pods still Ready (2)
+==> waiting for RailQdrantDown to fire (rule has for: 1m)
+  PASS  RailQdrantDown fires
+==> alert took 52 s to fire
+==> restoring Qdrant
+  PASS  Qdrant back: /ask returns 200
+  PASS  Qdrant back: alert clears
+==> alert test passed
+alert-test exit=0
+
+## api log lines for the failed searches in run 3 and the test before it
+{"ts": "2026-11-29T14:00:58.645+00:00", "level": "WARNING", "logger": "rail_k8s.store", "msg": "qdrant search failed: ResponseHandlingException: timed out", "request_id": "b5365fc5dbcd4f65a5f336725f9a6b6d"}
+{"ts": "2026-11-29T14:00:58.647+00:00", "level": "INFO", "logger": "rail_k8s.http", "msg": "request", "request_id": "b5365fc5dbcd4f65a5f336725f9a6b6d", "method": "POST", "path": "/ask", "route": "/ask", "status": 503, "duration_ms": 3016.4}
+{"ts": "2026-11-29T14:03:24.173+00:00", "level": "WARNING", "logger": "rail_k8s.store", "msg": "qdrant search failed: ResponseHandlingException: timed out", "request_id": "b37701959dee44da997cf1d51d4f518e"}
+{"ts": "2026-11-29T14:03:24.175+00:00", "level": "INFO", "logger": "rail_k8s.http", "msg": "request", "request_id": "b37701959dee44da997cf1d51d4f518e", "method": "POST", "path": "/ask", "route": "/ask", "status": 503, "duration_ms": 2848.9}
