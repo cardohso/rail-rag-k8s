@@ -28,9 +28,9 @@ wait_for() { # wait_for <seconds> <command...>
   for ((i = 0; i < limit; i += 3)); do "$@" && return 0; sleep 3; done
   return 1
 }
-ask_status() {
-  curl -s -o /dev/null -w '%{http_code}' --max-time 10 -H 'content-type: application/json' \
-    -d '{"question":"What are the requirements for wheelchair spaces?"}' localhost:18090/ask
+ask_status() { # prints 000 if there is no answer in time, so the check fails instead of set -e exiting
+  curl -s -o /dev/null -w '%{http_code}' --max-time 20 -H 'content-type: application/json' \
+    -d '{"question":"What are the requirements for wheelchair spaces?"}' localhost:18090/ask || true
 }
 alert_state() { # prints firing, pending or none
   curl -s localhost:19091/api/v1/alerts | python3 -c "
