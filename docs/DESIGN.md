@@ -200,7 +200,12 @@ share of `/ask` over 5 min, with a minimum-traffic guard), `RailApiHighLatency` 
 `RailApiAtMaxReplicas`, `RailPodRestarting`, `RailQdrantDown`, `RailQdrantErrors`; each is explained
 in [RUNBOOK.md](RUNBOOK.md). Some thresholds are chart values. The 4 s p95
 sits above the fake generator's ceiling of about 2.7 s, so it fires on saturation, not normal
-operation. It has not been seen to fire.
+operation. It has fired when the fake generator was slowed to 2 s per call (below), not from load.
+**All alerts have been made to fire.** `tests/alert-rules-test.sh` stages the fault behind
+`RailApiDown`, `RailApiScrapeDown`, `RailApiHighErrorRate`, `RailApiHighLatency` and
+`RailPodRestarting` without changing their thresholds; all five fired on its first run
+(`results/local/alert-tests-1795961111.txt`, one run on the laptop). The other three are covered by the failure tests (D18), the KEDA
+bursts (D17) and `make alert-test`.
 **Counters that alerts read start at 0.** A labelled counter has no series until its first
 increment, so `rate()` cannot see the first error. A local run showed it: one failed search
 appeared on neither the error panel nor `RailQdrantErrors`. The Qdrant, generator and
@@ -242,7 +247,9 @@ this is one run of each version.
 **A later rerun failed and is unexplained:** after Qdrant was scaled to 0, `/ask` did not answer
 within curl's 10 s limit. The script also exited on that timeout without saying which check failed;
 it now waits 20 s and reports a FAIL with the time taken. So "a 503 in a few seconds" has not held
-in every run.
+in every run. Three later runs passed with a 503 in 3 s, one of them right after
+`tests/alert-first-error-test.sh`, as when it failed (`results/local/alert-qdrant-reruns-2026-11-29.txt`).
+Nothing was changed in the api to explain the difference, so it stays an open, unreproduced failure.
 
 ## D17. Autoscaling: fixed-size pods, and benchmarks off the laptop
 

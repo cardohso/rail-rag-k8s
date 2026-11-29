@@ -1,0 +1,11 @@
+# Alert tests 2026-11-29T14:05:12Z, tests/alert-rules-test.sh
+# Machine: Apple M1 Pro, 8 cores, 16 GiB, kindest/node:v1.36.4
+PASS RailApiDown fired 82 s after the fault
+PASS RailApiDown cleared after the fault was removed
+PASS RailApiScrapeDown fired 137 s after the fault
+PASS RailApiScrapeDown cleared after the fault was removed
+PASS RailApiHighErrorRate fired 335 s after the fault
+PASS RailApiHighErrorRate cleared after the fault was removed
+PASS RailApiHighLatency fired 379 s after the fault
+PASS RailApiHighLatency cleared after the fault was removed
+PASS RailPodRestarting fired 136 s after the fault

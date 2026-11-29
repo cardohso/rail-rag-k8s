@@ -46,7 +46,7 @@ kubectl --context kind-rail-k8s -n monitoring port-forward svc/kps-grafana 3000:
 ## RailApiDown (critical)
 
 **Means:** no api pod has been available for 1 minute. Every request fails.
-**Tested:** no deliberate test.
+**Tested:** yes, fired 82 s after the api was scaled to 0, and cleared ([one run](../results/local/alert-tests-1795961111.txt)).
 
 1. `k get pods -l app.kubernetes.io/component=api`, then `k describe pod <pod>`.
 2. `Pending`: not enough CPU or memory, or no schedulable node. Check `k get events` and
@@ -64,7 +64,8 @@ A first install can fire this while the api waits for the index.
 ## RailApiScrapeDown (warning)
 
 **Means:** Prometheus has failed to scrape one api pod for 2 minutes. The pod may still serve.
-**Tested:** no.
+**Tested:** yes, fired 137 s after the NetworkPolicy stopped admitting `monitoring`, and cleared
+([one run](../results/local/alert-tests-1795961111.txt)).
 
 1. If the pod is not Ready, follow RailApiDown.
 2. If it is Ready, check that the `monitoring` namespace is still allowed by the api's
@@ -77,7 +78,8 @@ While scrapes fail, KEDA's in-flight trigger and the latency and error alerts mi
 
 **Means:** more than 5% of `/ask` requests answered 5xx over 5 minutes, held for 5 minutes, with
 at least some traffic.
-**Tested:** no. A short Qdrant outage is too brief to fire it.
+**Tested:** yes, fired 335 s after Qdrant was scaled to 0 under light load, and cleared
+([one run](../results/local/alert-tests-1795961111.txt)). A short Qdrant outage is too brief to fire it.
 
 1. Find the source: dashboard panels "Requests per second by status" and "Errors from Qdrant and
    restarts".
@@ -92,8 +94,8 @@ at least some traffic.
 
 **Means:** p95 of `/ask` has been above 4 s for 5 minutes. With the fake generator, an unloaded
 p95 reads about 2.8 s in Prometheus.
-**Tested:** no. One capacity test held p95 near 4.9 s at 48 users on one pod, but for less than
-5 minutes.
+**Tested:** yes, fired 379 s after the fake generator was slowed to 2 s per call, and cleared
+([one run](../results/local/alert-tests-1795961111.txt)). It has not been triggered by too much load.
 
 1. Look at "Requests in flight, per pod" and "CPU per api pod". With the fake generator one pod
    of 0.5 CPU levels off near 14–15 requests/s, at about 30 in flight and its CPU limit
@@ -119,7 +121,8 @@ autoscaling on.
 ## RailPodRestarting (warning)
 
 **Means:** a container in the `rail` namespace restarted more than twice in 15 minutes.
-**Tested:** no. The crash test restarts one container, but the alert was not checked there.
+**Tested:** yes, fired 136 s after the first of three forced container kills
+([one run](../results/local/alert-tests-1795961111.txt)). Clearing was not checked.
 
 1. `k describe pod <pod>`: read "Last State" and the events.
 2. `OOMKilled`: memory reached the limit (api 512Mi; 247 MiB peak measured in one test, DESIGN
@@ -132,8 +135,10 @@ autoscaling on.
 
 **Means:** Qdrant has not been Ready for 1 minute. Every question gets 503. The api pods stay
 Ready on purpose ([DESIGN D5](DESIGN.md)), so this alert is how a long outage is noticed.
-**Tested:** yes, fired after 62 s with Qdrant scaled to 0 (`make alert-test`, one run). It does
-not fire for a quick restart: a deleted pod was back in about 6 s.
+**Tested:** yes, `make alert-test` saw it fire after 62 s, and after 65, 58 and 52 s in
+[later reruns](../results/local/alert-qdrant-reruns-2026-11-29.txt). One other run stopped when `/ask` did not answer in time; that did not
+reproduce and is unexplained. The alert does not fire for a quick restart: a deleted pod was back in
+about 6 s.
 
 1. `k get statefulset rail-rag-qdrant` and `k describe pod rail-rag-qdrant-0`.
 2. Replicas set to 0: `k scale statefulset rail-rag-qdrant --replicas=1`.
