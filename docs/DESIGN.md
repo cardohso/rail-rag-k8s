@@ -204,7 +204,9 @@ operation. It has not been seen to fire.
 **Counters that alerts read start at 0.** A labelled counter has no series until its first
 increment, so `rate()` cannot see the first error. A local run showed it: one failed search
 appeared on neither the error panel nor `RailQdrantErrors`. The Qdrant, generator and
-answer-outcome series are now created at startup (unit-tested, not rechecked on a live alert).
+answer-outcome series are now created at startup. Checked on a live cluster with
+`tests/alert-first-error-test.sh`: on a fresh deploy, one failed search was counted once and fired
+`RailQdrantErrors` (one run, laptop).
 **Refusals by reason:** `rail_ask_outcomes_total{outcome}` counts answers and upstream's four
 refusal reasons, a fixed set, so the label cannot grow.
 **Alerts are not sent anywhere.** Alertmanager runs and shows them, but no receiver (email, chat)
@@ -237,6 +239,10 @@ answered 503 in 9 s: a connect to a Service with no ready pods does not get refu
 (10.7 s measured from inside a pod), so the client timeout is what bounds the wait. It was 5 s;
 it is now `qdrant.clientTimeoutSeconds: 2`. A second run of the test would give a second number;
 this is one run of each version.
+**A later rerun failed and is unexplained:** after Qdrant was scaled to 0, `/ask` did not answer
+within curl's 10 s limit. The script also exited on that timeout without saying which check failed;
+it now waits 20 s and reports a FAIL with the time taken. So "a 503 in a few seconds" has not held
+in every run.
 
 ## D17. Autoscaling: fixed-size pods, and benchmarks off the laptop
 

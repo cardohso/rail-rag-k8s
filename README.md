@@ -157,7 +157,8 @@ This screenshot is from one run on the laptop ([data](results/local/screens-1795
 **1 failed** (a 503 from one failed Qdrant search; the laptop's load average was 35 when the run
 started, and the cause was not logged at the time). It illustrates the dashboard and is not one of the benchmark
 results above. The run also showed that the first error was invisible to Prometheus; that is
-fixed, with unit tests, but the fix has not been checked against a live alert.
+fixed: in a later check on a fresh deploy, a single failed search fired `RailQdrantErrors`
+([`tests/alert-first-error-test.sh`](tests/alert-first-error-test.sh), one run, laptop).
 
 There are 8 alerts; what each means and what to do is in [docs/RUNBOOK.md](docs/RUNBOOK.md). Only
 three have been made to fire on purpose:
@@ -166,9 +167,13 @@ three have been made to fire on purpose:
 |---|---|
 | `RailQdrantErrors` | fired in 3 of 3 Qdrant deletion runs |
 | `RailApiAtMaxReplicas` | fired in 3 of 3 KEDA bursts, with the wait lowered from 5 min to 1 min |
-| `RailQdrantDown` | fired after 62 s with Qdrant scaled to 0 (`make alert-test`, one run, laptop) |
+| `RailQdrantDown` | fired after 62 s with Qdrant scaled to 0 (`make alert-test`, laptop). A later rerun stopped before reaching this check (below) |
 
 The other five have not been tested.
+
+**An open failure:** a later run of `make alert-test` on the laptop got no answer from `/ask` within
+10 s just after Qdrant was scaled to 0, where the test expects a 503 within 5 s. The cause is not
+known: it has not been reproduced, and the logs went with the cluster.
 
 ### Does Kubernetes change the answers?
 
